@@ -15,7 +15,7 @@ Legenda: ✅ feito · 🟡 parcial · ⬜ não iniciado
 |---|---|---|---|
 | 1 | Projeto Next.js com TypeScript e Tailwind | ✅ | Next.js 16.3.5, dentro do vault ([[DEC-008 Projeto dentro do vault do Obsidian]]) |
 | 1 | Repositório no GitHub | ✅ | Público em 2026-09-15 ([[DEC-017 Repositório público no GitHub]]) |
-| 1 | Primeiro deploy na Vercel | ⬜ | Depende do GitHub |
+| 1 | Primeiro deploy na Vercel | ✅ | 2026-09-15, https://sac-ia-academico.vercel.app, sem Supabase e com `KB_ALLOW_DRAFTS=true` ([[2026-09-15]]) |
 | 1 | Projeto no Supabase | ⬜ | Ver [[Passo a passo de configuração]] |
 | 2 | Migração SQL | 🟡 | Arquivo `supabase/migrations/0001_init.sql` escrito, ainda não aplicado |
 | 2 | Bucket privado e seed fictício | ⬜ | Depende do projeto no Supabase |
