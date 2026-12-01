@@ -1,6 +1,7 @@
 import { degrees, PDFDocument, rgb, StandardFonts, type PDFFont } from "pdf-lib";
 import { MARK_BODY_PATH, MARK_FLAP_PATH } from "@/components/brand/BrandMark";
-import type { DocumentoFicticio, UsuarioFicticio } from "./dados";
+import type { DocumentoPainel } from "@/lib/painel-tipos";
+import type { UsuarioFicticio } from "./dados";
 
 // Gera o PDF do documento fictício. O aviso de simulação aparece no topo, na marca-d'água e no rodapé.
 
@@ -22,7 +23,9 @@ const PERFIL: Record<UsuarioFicticio["perfil"], string> = {
 function quebrar(texto: string, fonte: PDFFont, tamanho: number, largura: number): string[] {
   const linhas: string[] = [];
   let atual = "";
-  for (const palavra of texto.split(" ")) {
+  // Palavra maior que a linha é partida para não sair da página.
+  const partes = texto.split(" ").flatMap((palavra) => palavra.match(/.{1,60}/g) ?? []);
+  for (const palavra of partes) {
     const tentativa = atual ? `${atual} ${palavra}` : palavra;
     if (atual && fonte.widthOfTextAtSize(tentativa, tamanho) > largura) {
       linhas.push(atual);
@@ -38,7 +41,20 @@ function dataBr(iso: string): string {
   return iso.split("-").reverse().join("/");
 }
 
-export async function gerarPdf(documento: DocumentoFicticio, dono: UsuarioFicticio | undefined): Promise<Uint8Array> {
+type DocumentoPdf = Pick<DocumentoPainel, "id" | "titulo" | "emitidoEm"> & Partial<Pick<DocumentoPainel, "cargaHoraria" | "texto">>;
+
+// As fontes padrão do PDF só têm caracteres latinos: aspas curvas viram retas e o resto sai.
+function limpar(texto: string): string {
+  return texto
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/[^\n\x20-\x7e\u00a0-\u00ff]/g, "")
+    .replace(/[ \t]+/g, " ");
+}
+
+export async function gerarPdf(original: DocumentoPdf, dono: UsuarioFicticio | undefined): Promise<Uint8Array> {
+  const documento = { ...original, titulo: limpar(original.titulo).trim(), texto: limpar(original.texto ?? "") };
   const pdf = await PDFDocument.create();
   pdf.setTitle(`${documento.titulo} (documento simulado)`);
   pdf.setSubject("Documento simulado, sem validade");
@@ -84,6 +100,16 @@ export async function gerarPdf(documento: DocumentoFicticio, dono: UsuarioFictic
     pagina.drawText(linha, { x: MARGEM, y, size: 12, font: normal, color: TINTA });
     y -= 19;
   }
+  if (documento.texto) {
+    y -= 8;
+    for (const paragrafo of documento.texto.split("\n").filter((linha) => linha.trim()).slice(0, 8)) {
+      for (const linha of quebrar(paragrafo, normal, 11, util)) {
+        if (y < 330) break;
+        pagina.drawText(linha, { x: MARGEM, y, size: 11, font: normal, color: TINTA });
+        y -= 16;
+      }
+    }
+  }
   y -= 22;
 
   const campos: [string, string][] = [
@@ -96,6 +122,7 @@ export async function gerarPdf(documento: DocumentoFicticio, dono: UsuarioFictic
           ...(dono.curso ? [["Curso", dono.curso]] : []),
         ] as [string, string][])
       : []),
+    ...(documento.cargaHoraria ? ([["Carga horária", `${documento.cargaHoraria} horas`]] as [string, string][]) : []),
     ["Emitido em", dataBr(documento.emitidoEm)],
     ["Código", documento.id],
   ];

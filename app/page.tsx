@@ -9,6 +9,7 @@ import { StatusChip, type ChipTone } from "@/components/StatusChip";
 import {
   behaviors,
   context,
+  demoNote,
   groundwork,
   methodology,
   objectives,
@@ -145,6 +146,10 @@ export default async function ProjectPage() {
               <h3 className="text-lg font-bold text-ink">Princípio de segurança</h3>
               <p className="mt-2 max-w-4xl leading-relaxed text-muted">{securityPrinciple}</p>
             </div>
+          </div>
+          <div className="mt-4 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+            <h3 className="text-lg font-bold text-ink">{demoNote.titulo}</h3>
+            <p className="mt-2 max-w-4xl leading-relaxed text-muted">{demoNote.texto}</p>
           </div>
         </Section>
 

@@ -52,6 +52,8 @@ export function createDocumentToolRunner(params: {
   usuarioId: string | null;
   segredo: string;
   validadeSegundos: number;
+  // Mensagem do usuário, já anonimizada: o modelo às vezes esquece o período na consulta.
+  mensagem?: string;
   onDelivered: (documento: DeliveredDocument) => void;
 }) {
   const records: ToolCallRecord[] = [];
@@ -87,7 +89,10 @@ export function createDocumentToolRunner(params: {
 
     if (name === "buscar_documentos") {
       const consulta = typeof args.consulta === "string" ? args.consulta : "";
-      const documentos = buscarDocumentos(params.usuarioId, consulta);
+      const achados = buscarDocumentos(params.usuarioId, consulta);
+      const periodo = params.mensagem?.match(/\b20\d{2}\/[12]\b/)?.[0];
+      const doPeriodo = periodo ? achados.filter((documento) => documento.titulo.includes(periodo)) : [];
+      const documentos = doPeriodo.length > 0 ? doPeriodo : achados;
       documentos.forEach((documento) => offered.add(documento.id));
       records.push({ name, status: documentos.length ? "ok" : "sem_resultado", results: documentos.length });
       // Com um só documento compatível, o servidor entrega na hora, sem depender do modelo.

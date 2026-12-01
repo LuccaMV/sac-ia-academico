@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { getEnv } from "@/lib/server/env";
 import { verificarLink } from "@/lib/server/universidade-ficticia/api";
-import { DOCUMENTOS, USUARIOS } from "@/lib/server/universidade-ficticia/dados";
+import { listarUsuarios } from "@/lib/server/universidade-ficticia/api";
 import { gerarPdf } from "@/lib/server/universidade-ficticia/pdf";
 
 // Download de um documento fictício por link assinado. Sem assinatura válida ou depois
@@ -18,10 +18,8 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/universi
     return new Response(text, { status: 403 });
   }
 
-  const documento = DOCUMENTOS.find((item) => item.id === result.documento.id);
-  if (!documento) return new Response("Link inválido.", { status: 403 });
-
-  const pdf = await gerarPdf(documento, USUARIOS.find((usuario) => usuario.id === documento.donoId));
+  const { documento } = result;
+  const pdf = await gerarPdf(documento, listarUsuarios().find((usuario) => usuario.id === documento.donoId));
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",

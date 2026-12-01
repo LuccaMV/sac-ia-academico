@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { splitLinks } from "@/lib/chat-format";
-import { textoDaGrade, turnoDoCurso } from "@/lib/server/universidade-ficticia/grade";
+import { baseSemConflito, textoDaGrade, turnoDoCurso } from "@/lib/server/universidade-ficticia/grade";
 import { createDocumentToolRunner } from "@/lib/server/documentos";
 import { FINAL_REPLY } from "@/lib/server/llm/provider";
+import { getKnowledgeBase } from "@/lib/server/knowledge-base";
 import { COURSES_BY_CAMPUS } from "@/lib/academic-context";
 
 describe("grade simulada", () => {
@@ -19,6 +20,20 @@ describe("grade simulada", () => {
     expect(turnoDoCurso("Ciência da Computação")).toBe("noturno");
     expect(turnoDoCurso("Direito")).toBe("diurno");
     expect(turnoDoCurso("Medicina")).toBe("integral");
+  });
+});
+
+describe("grade e base oficial sem conflito", () => {
+  it("tira o horário e o início das aulas oficiais e mantém o resto", async () => {
+    const { text } = await getKnowledgeBase(true);
+    const limpa = baseSemConflito(text);
+    expect(limpa).not.toContain("TEMA: horario-ciencia-da-computacao");
+    expect(limpa).not.toMatch(/início do 2º semestre letivo e|início do semestre letivo 2026\/2|início das aulas em 17\/08\/2026/);
+    expect(limpa).toContain("23 início do 1º semestre letivo");
+    expect(limpa).toContain("07 Independência do Brasil");
+    expect(limpa).toContain("14 e 15 exame final");
+    expect(limpa).toContain("inscrições de 22/05/2026 a 03/09/2026");
+    expect(limpa.length).toBeGreaterThan(text.length * 0.85);
   });
 });
 

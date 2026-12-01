@@ -73,6 +73,19 @@ describe("ferramentas de documento oferecidas ao modelo", () => {
     expect(entregues).toHaveLength(0);
   });
 
+  it("usa o período da mensagem quando o modelo o esquece na consulta", async () => {
+    const entregues: DeliveredDocument[] = [];
+    const tools = createDocumentToolRunner({
+      usuarioId: "usr-d01",
+      segredo: SEGREDO,
+      validadeSegundos: 300,
+      mensagem: "Quero minha declaração de carga horária 2026/2",
+      onDelivered: (d) => entregues.push(d),
+    });
+    await tools.run("buscar_documentos", { consulta: "declaração de carga horária" });
+    expect(entregues.map((d) => d.documentoId)).toEqual(["doc-5003"]);
+  });
+
   it("ferramenta desconhecida é registrada e não executa nada", async () => {
     const { tools } = runner("usr-a01");
     await tools.run("apagar_documentos", {});

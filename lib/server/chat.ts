@@ -12,7 +12,7 @@ import { LLMError, type ChatTurn } from "./llm/provider";
 import { logInteraction, type InteractionAction, type InteractionLog } from "./logger";
 import { buildSystemPrompt } from "./prompt";
 import { hashUsuario } from "./sessao";
-import { textoDaGrade } from "./universidade-ficticia/grade";
+import { baseSemConflito, textoDaGrade } from "./universidade-ficticia/grade";
 import { buscarUsuario } from "./universidade-ficticia/api";
 
 export type ChatInput = {
@@ -22,6 +22,8 @@ export type ChatInput = {
   context?: AcademicContext;
   // Vem do cookie da sessão simulada, lido na rota. Nunca é enviado ao modelo.
   usuarioId?: string | null;
+  // Pedido da bateria de cenários: só marca a origem nas métricas do painel.
+  teste?: boolean;
 };
 
 export type PreparedChat = {
@@ -86,7 +88,7 @@ export async function prepareChat(input: ChatInput): Promise<PreparedChat> {
   const knowledgeBase = await getKnowledgeBase(env.KB_ALLOW_DRAFTS);
   const systemPrompt = await buildSystemPrompt({
     // A grade simulada só existe para quem entrou com matrícula.
-    knowledgeBase: usuario ? `${knowledgeBase.text}\n\n${textoDaGrade()}` : knowledgeBase.text,
+    knowledgeBase: usuario ? `${baseSemConflito(knowledgeBase.text)}\n\n${textoDaGrade()}` : knowledgeBase.text,
     profile: usuario?.perfil ?? "não informado",
     session: describeSession(usuario?.perfil ?? null, toolsEnabled),
     // Sem escolha no seletor, vale o câmpus e o curso da matrícula. Nenhum dos dois identifica a pessoa.
@@ -140,7 +142,7 @@ export async function prepareChat(input: ChatInput): Promise<PreparedChat> {
     };
     yield { type: "start", interactionId, protectedData: false };
     yield { type: "delta", text: SENSITIVE_REPLY };
-    await logInteraction(entry);
+    await logInteraction(entry, input.teste);
     yield { type: "done", meta: toMeta(entry) };
   }
 
@@ -155,6 +157,7 @@ export async function prepareChat(input: ChatInput): Promise<PreparedChat> {
       usuarioId: toolsEnabled && usuario ? usuario.id : null,
       segredo: env.SESSION_SECRET ?? "",
       validadeSegundos: env.SIGNED_URL_TTL_SECONDS,
+      mensagem: message.text,
       onDelivered: (documento) => {
         delivered.push(documento);
         pending.push(documento);
@@ -214,7 +217,7 @@ export async function prepareChat(input: ChatInput): Promise<PreparedChat> {
         latencyMs: Math.round(performance.now() - startedAt),
         errorMessage: errorMessage ?? (failed ? "Resposta interrompida antes do fim." : null),
       };
-      await logInteraction(entry);
+      await logInteraction(entry, input.teste);
     }
     if (!failed && entry) yield { type: "done", meta: toMeta(entry) };
   }

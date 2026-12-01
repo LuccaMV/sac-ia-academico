@@ -22,7 +22,7 @@ const envSchema = z.object({
       ),
   ),
   LLM_TEMPERATURE: unset(z.coerce.number().min(0).max(2).default(0.2)),
-  PROMPT_VERSION: unset(z.string().min(1).default("v0.8")),
+  PROMPT_VERSION: unset(z.string().min(1).default("v0.10")),
   CHAT_HISTORY_TURNS: unset(z.coerce.number().int().min(0).max(20).default(4)),
   KB_ALLOW_DRAFTS: unset(
     z

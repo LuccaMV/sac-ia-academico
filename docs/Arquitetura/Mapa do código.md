@@ -48,6 +48,9 @@ Voltar ao [[00 Índice]]. Como as peças se ligam: [[Fluxo do chat]].
 | `lib/server/universidade-ficticia/api.ts` | Busca de documentos, verificação de posse, link assinado (HMAC) e verificação do link |
 | `lib/server/universidade-ficticia/pdf.ts` | Gera o PDF do documento fictício, marcado como simulado |
 | `lib/server/universidade-ficticia/grade.ts` | Grade simulada, só para quem entrou com matrícula |
+| `app/dashboard/page.tsx`, `components/dashboard/` | Dashboard da secretaria, só na demonstração |
+| `app/api/painel/route.ts`, `lib/server/painel.ts`, `lib/painel-tipos.ts` | API, armazenamento local e validação do dashboard |
+| `lib/server/universidade-ficticia/grade-inicial.ts`, `lib/turnos.ts` | Valores iniciais da grade simulada |
 | `lib/server/sessao.ts` | Cookie assinado da sessão simulada e hash do usuário para o log |
 | `lib/server/documentos.ts` | Ferramentas `buscar_documentos` e `gerar_link_documento` e classificação da ação do log |
 | `lib/chat-request.ts` | Esquema Zod da requisição do chat (fora da rota para ser testado) |
@@ -57,11 +60,11 @@ Voltar ao [[00 Índice]]. Como as peças se ligam: [[Fluxo do chat]].
 | `components/SessionEntry.tsx` | Tela de entrada do chat: matrícula ou código de funcionário |
 | `components/SessionSelector.tsx` | Usuário da conversa e botão de sair |
 | `components/ConfirmDialog.tsx` | Pop-up de confirmação (novo chat e saída) |
-| `tests/*.test.ts`, `vitest.config.mts` | 119 testes unitários (Vitest 4) |
+| `tests/*.test.ts`, `vitest.config.mts` | 144 testes unitários (Vitest 4) |
 | `evaluation/cenarios.json` | 52 cenários em 10 categorias, com critérios por turno |
 | `evaluation/run-battery.mjs` | Executa a bateria pelo fluxo do chat, avalia, grava `parcial.jsonl`, resumo e planilhas; `--retomar` e `--importar-log` |
 | `evaluation/kappa.mjs` | Concordância e Kappa de Cohen entre duas planilhas de vereditos |
-| `evaluation/resultados/` | Resultados reais: testes unitários, cobertura e a execução `execucao-1` |
+| `evaluation/resultados/` | Resultados reais: testes unitários, cobertura e as execuções (`execucao-1` a `execucao-3`; só os resumos vão para o Git) |
 | `lib/server/logger.ts` | Log estruturado e feedback: console ou tabelas `interaction_logs` e `interaction_feedback` |
 | `lib/server/supabase.ts` | Cliente Supabase com chave secreta, só no servidor |
 | `prompts/system-prompt.md` | System prompt v0.4 (regras de documentos) sobre a v0.3: todos os câmpus, contexto de câmpus e curso escolhido no chat, nomes só com função ([[prompts/system-prompt]], [[DEC-015 Base ampliada com todos os câmpus e nomes com função]]) |

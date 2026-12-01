@@ -1,6 +1,7 @@
 import "server-only";
 import { appendFile } from "node:fs/promises";
 import type { AcademicContext } from "@/lib/academic-context";
+import { registrarMetrica } from "./painel";
 import { getSupabaseAdmin } from "./supabase";
 
 export type InteractionAction =
@@ -44,7 +45,16 @@ export type FeedbackLog = {
   helpful: boolean;
 };
 
-export async function logInteraction(entry: InteractionLog): Promise<void> {
+export async function logInteraction(entry: InteractionLog, teste = false): Promise<void> {
+  registrarMetrica({
+    acao: entry.action,
+    perfil: entry.userProfile,
+    latencyMs: entry.latencyMs,
+    modelo: entry.llmModel,
+    documento: entry.documentDelivered,
+    teste,
+  });
+
   const file = process.env.INTERACTION_LOG_FILE;
   if (file) {
     // Arquivo local, um JSON por linha, para as métricas da bateria enquanto não há banco.

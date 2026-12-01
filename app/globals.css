@@ -26,6 +26,7 @@
   --warn-ink: #7A5510;
   --danger: #FBE3E0;
   --danger-ink: #9E2B21;
+  --chart: #0088AB;
   --mark-body: #04436E;
   --mark-flap: #00ABC5;
 }
@@ -51,6 +52,7 @@
   --warn-ink: #F5B83D;
   --danger: rgba(228, 87, 75, 0.16);
   --danger-ink: #FF9A90;
+  --chart: #009DB8;
   --mark-body: #FFFFFF;
   --mark-flap: #00ABC5;
 }
@@ -81,6 +83,7 @@
   --color-protect-ink: var(--protect-ink);
   --color-warn: var(--warn);
   --color-warn-ink: var(--warn-ink);
+  --color-chart: var(--chart);
   --color-danger: var(--danger);
   --color-danger-ink: var(--danger-ink);
 

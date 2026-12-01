@@ -52,7 +52,10 @@ supabase/.branches/
 # claude code (configuração local)
 .claude/
 
+# dados do painel de demonstração
+/.dados/
+
 # resultados brutos da bateria (só o resumo é versionado)
 /evaluation/resultados/**
-!/evaluation/resultados/execucao-1/
-!/evaluation/resultados/execucao-1/resumo.json
+!/evaluation/resultados/execucao-*/
+!/evaluation/resultados/execucao-*/resumo.json

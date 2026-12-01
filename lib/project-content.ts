@@ -113,7 +113,7 @@ export const objectives = {
       letra: "b",
       texto:
         "Avaliar a precisão das respostas e a aceitação do sistema por meio de métricas de uso e da aplicação de testes em ambiente controlado.",
-      nota: "A precisão é avaliada por cenários de teste. Um teste exploratório de uso, com uma pessoa, está em realização.",
+      nota: "A precisão é avaliada por cenários de teste. Houve também um teste exploratório de uso, com uma pessoa.",
     },
     {
       letra: "c",
@@ -152,6 +152,13 @@ export const behaviors: { texto: string; status: BehaviorStatus; detalhe?: strin
   },
 ];
 
+// Extensão da demonstração, exibida depois dos comportamentos centrais.
+export const demoNote = {
+  titulo: "Dashboard da secretaria",
+  texto:
+    "Na versão de demonstração, um dashboard permite cadastrar usuários de teste, criar e editar documentos, alterar semestres e horários de cursos e acompanhar as interações do chat. Ele não faz parte da versão normal, na qual fica oculto, e não foi incluído na avaliação por cenários.",
+};
+
 // README, seção 5.5.
 export const securityPrinciple =
   "O modelo de linguagem nunca recebe nem escolhe o identificador do usuário. Ele apenas solicita ações, e o servidor as executa com a sessão, o que torna o sistema incapaz, por arquitetura, de acessar dados de terceiros.";
@@ -178,7 +185,7 @@ export const methodology = {
     },
   ],
   avaliacao:
-    "A bateria tem 52 cenários, e cada um é classificado como correto, parcial ou incorreto por critérios objetivos automáticos, conferidos pela leitura das respostas. Um teste exploratório de uso, com uma pessoa, está em realização e será apresentado à parte.",
+    "A bateria tem 52 cenários, e cada um é classificado como correto, parcial ou incorreto por critérios objetivos automáticos, conferidos pela leitura das respostas. Houve também um teste exploratório de uso, com uma pessoa, que apontou ajustes e não permite generalizar resultados.",
 };
 
 // Relatório, seção 3.3 e Quadro 02. README, seção 8.
@@ -217,7 +224,8 @@ export const scope = {
     "Recusa de pedidos com dados pessoais sensíveis",
     "Log estruturado de todas as interações",
     "Bateria de cenários de teste para a avaliação da pesquisa",
-    "Teste exploratório de uso, com uma pessoa (em realização)",
+    "Teste exploratório de uso, com uma pessoa (realizado na versão anterior aos últimos ajustes)",
+    "Dashboard da secretaria, incluso apenas na versão de demonstração e oculto na versão normal",
   ],
   fora: [
     "Processamento de transações financeiras",

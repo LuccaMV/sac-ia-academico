@@ -99,7 +99,7 @@ async function sendMessage({ conversationId, message, history, context, cookie }
   try {
     const response = await fetch(`${BASE_URL}/api/chat`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...(cookie ? { Cookie: cookie } : {}) },
+      headers: { "Content-Type": "application/json", "X-Sac-Teste": "bateria", ...(cookie ? { Cookie: cookie } : {}) },
       body: JSON.stringify({ conversationId, message, history, context }),
       signal: controller.signal,
     });

@@ -1,5 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { DOCUMENTOS, USUARIOS, type DocumentoFicticio, type UsuarioFicticio } from "./dados";
+import type { DocumentoPainel } from "@/lib/painel-tipos";
+import type { UsuarioPainel } from "@/lib/painel-tipos";
+import { documentosPublicados, usuariosAtuais } from "../painel";
 
 // Serviço da API simulada. Toda função que toca em documento recebe o identificador do
 // usuário vindo da sessão no servidor; o modelo de linguagem nunca informa esse valor.
@@ -39,28 +41,30 @@ function termos(texto: string): string[] {
     .map((termo) => SINONIMOS[termo] ?? termo);
 }
 
-function resumo(documento: DocumentoFicticio): DocumentoResumo {
+function resumo(documento: DocumentoPainel): DocumentoResumo {
   return { id: documento.id, titulo: documento.titulo, emitidoEm: documento.emitidoEm };
 }
 
-export function listarUsuarios(): readonly UsuarioFicticio[] {
-  return USUARIOS;
+export function listarUsuarios(): readonly UsuarioPainel[] {
+  return usuariosAtuais();
 }
 
-export function buscarUsuario(id: string): UsuarioFicticio | undefined {
-  return USUARIOS.find((usuario) => usuario.id === id);
+// Quem perde o acesso no painel sai do chat na mensagem seguinte. Usuário sem matrícula só existe
+// para a bateria de cenários, que assina o próprio cookie.
+export function buscarUsuario(id: string): UsuarioPainel | undefined {
+  return usuariosAtuais().find((usuario) => usuario.id === id && (usuario.ativo || !usuario.matricula));
 }
 
-export function buscarPorMatricula(matricula: string): UsuarioFicticio | undefined {
+export function buscarPorMatricula(matricula: string): UsuarioPainel | undefined {
   const procurada = matricula.trim();
   if (!procurada) return undefined;
-  return USUARIOS.find((usuario) => usuario.matricula === procurada);
+  return usuariosAtuais().find((usuario) => usuario.ativo && usuario.matricula === procurada);
 }
 
 // Devolve os documentos do usuário da sessão que mais combinam com a consulta.
 // Sem consulta, devolve todos os documentos do usuário.
 export function buscarDocumentos(usuarioId: string, consulta = ""): DocumentoResumo[] {
-  const proprios = DOCUMENTOS.filter((documento) => documento.donoId === usuarioId);
+  const proprios = documentosPublicados().filter((documento) => documento.donoId === usuarioId);
   const procurados = termos(consulta);
   if (procurados.length === 0) return proprios.map(resumo);
 
@@ -82,7 +86,7 @@ function assinatura(documentoId: string, expira: number, segredo: string): strin
 // Todos os termos pedidos aparecem no documento. Evita entregar sozinho um documento que só
 // combina em parte (por exemplo, "declaração de imposto" com "Declaração de vínculo").
 export function combinaPorInteiro(documentoId: string, consulta: string): boolean {
-  const documento = DOCUMENTOS.find((item) => item.id === documentoId);
+  const documento = documentosPublicados().find((item) => item.id === documentoId);
   if (!documento) return false;
   const doDocumento = new Set([...termos(documento.titulo), ...termos(documento.tipo.replace(/_/g, " "))]);
   return termos(consulta).every((termo) => doDocumento.has(termo));
@@ -98,7 +102,7 @@ export function gerarLink(params: {
   baseUrl?: string;
 }): ResultadoLink {
   const { usuarioId, documentoId, segredo, validadeSegundos, agora = Date.now(), baseUrl = "" } = params;
-  const documento = DOCUMENTOS.find((item) => item.id === documentoId);
+  const documento = documentosPublicados().find((item) => item.id === documentoId);
   if (!documento || documento.donoId !== usuarioId) return { ok: false, motivo: "nao_encontrado" };
 
   const expira = Math.floor(agora / 1000) + validadeSegundos;
@@ -111,7 +115,7 @@ export function gerarLink(params: {
   };
 }
 
-export type VerificacaoLink = { ok: true; documento: DocumentoFicticio } | { ok: false; motivo: "invalido" | "expirado" };
+export type VerificacaoLink = { ok: true; documento: DocumentoPainel } | { ok: false; motivo: "invalido" | "expirado" };
 
 export function verificarLink(params: {
   documentoId: string;
@@ -122,7 +126,7 @@ export function verificarLink(params: {
 }): VerificacaoLink {
   const { documentoId, exp, sig, segredo, agora = Date.now() } = params;
   const expira = Number(exp);
-  const documento = DOCUMENTOS.find((item) => item.id === documentoId);
+  const documento = documentosPublicados().find((item) => item.id === documentoId);
   if (!documento || !sig || !Number.isInteger(expira)) return { ok: false, motivo: "invalido" };
 
   const esperado = Buffer.from(assinatura(documentoId, expira, segredo));

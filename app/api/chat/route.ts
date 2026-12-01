@@ -54,7 +54,11 @@ export async function POST(request: Request) {
     const usuarioId = secret
       ? lerValorSessao(lerCookie(request.headers.get("cookie"), COOKIE_SESSAO), secret)
       : null;
-    const chat = await prepareChat({ ...parsed.data, usuarioId });
+    const chat = await prepareChat({
+      ...parsed.data,
+      usuarioId,
+      teste: request.headers.get("x-sac-teste") === "bateria",
+    });
     return new Response(toNdjsonStream(chat.events(request.signal)), {
       headers: {
         "Content-Type": "application/x-ndjson; charset=utf-8",
