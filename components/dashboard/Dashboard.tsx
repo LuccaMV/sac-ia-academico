@@ -7,6 +7,7 @@ import { GraficoBarras, GraficoTempos } from "@/components/dashboard/Graficos";
 import { Horarios } from "@/components/dashboard/Horarios";
 import { Usuarios } from "@/components/dashboard/Usuarios";
 import { botaoSecundario, dataHora, Painel } from "@/components/dashboard/ui";
+import { lerMetricasDoNavegador } from "@/lib/metricas-navegador";
 import { PERFIL_LABEL, PERFIS, type AcaoPainel, type RespostaPainel } from "@/lib/painel-tipos";
 
 const ABAS = [
@@ -30,6 +31,11 @@ const ACOES: Record<string, string> = {
 
 const perfilDe = (perfil: string | null) => PERFIL_LABEL[perfil as keyof typeof PERFIL_LABEL] ?? "Sem matrícula";
 
+// No site publicado, as perguntas do visitante ficam no navegador e se somam às da bateria.
+function completar(corpo: RespostaPainel): RespostaPainel {
+  return corpo.noNavegador ? { ...corpo, metricas: [...corpo.metricas, ...lerMetricasDoNavegador()] } : corpo;
+}
+
 // Envia uma alteração. Devolve a mensagem de erro, ou null se salvou.
 export type Salvar = (acao: AcaoPainel) => Promise<string | null>;
 
@@ -45,12 +51,12 @@ export function Dashboard() {
     const carregar = () =>
       fetch("/api/painel")
         .then(async (resposta) => {
-          if (!resposta.ok) throw new Error("O painel só abre em http://localhost:3000, neste computador.");
+          if (!resposta.ok) throw new Error("Não foi possível carregar o painel.");
           return (await resposta.json()) as RespostaPainel;
         })
         .then((corpo) => {
           if (!ativo) return;
-          setDados(corpo);
+          setDados(completar(corpo));
           setErro("");
         })
         .catch((error: unknown) => {
@@ -79,11 +85,11 @@ export function Dashboard() {
       });
       const corpo: RespostaPainel & { error?: string } = await resposta.json();
       if (!resposta.ok) return corpo.error ?? "Não foi possível salvar.";
-      setDados(corpo);
+      setDados(completar(corpo));
       setAviso("Alteração salva. O chat já usa a versão nova.");
       return null;
     } catch {
-      return "Não foi possível salvar. Confira se o servidor está rodando.";
+      return "Não foi possível salvar. Confira a conexão e tente de novo.";
     }
   };
 
@@ -93,8 +99,13 @@ export function Dashboard() {
         <div>
           <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-ink">Dashboard da secretaria</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            Exclusivo da versão de demonstração, com usuários e documentos de teste. Na versão normal, fica oculto.
+            Exclusivo desta demonstração, com usuários e documentos de teste. A versão final não terá acesso ao dashboard.
           </p>
+          {dados?.noNavegador && (
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+              As alterações valem só neste navegador, por até 7 dias, e o chat aberto aqui já as usa.
+            </p>
+          )}
         </div>
         <button type="button" disabled={!dados} onClick={() => setRestaurando(true)} className={botaoSecundario}>
           Restaurar dados iniciais

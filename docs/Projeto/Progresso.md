@@ -43,6 +43,7 @@ Legenda: ✅ feito · 🟡 parcial · ⬜ não iniciado
 | Modo dia e noite | ✅ | [[DEC-013 Modo dia e noite com data-theme]] |
 | Entrada por matrícula, novo chat e respostas mais rápidas | ✅ | 2026-12-01 ([[DEC-019 Entrada por matrícula, novo chat e modelo mais rápido]]) |
 | Documentos em PDF e refino visual do chat | ✅ | 2026-12-01 ([[2026-12-01]]) |
+| Dashboard da secretaria no site publicado (só na demonstração) | ✅ | 2026-12-01 ([[DEC-023 Dashboard no site publicado]]) |
 | Streaming da resposta (P2) | ✅ | NDJSON, com troca de modelo até o primeiro trecho ([[DEC-016 Streaming, feedback por resposta e contexto de câmpus e curso]]) |
 | Seletor de câmpus e curso | ✅ | Prompt v0.3 usa o contexto sem perguntar de novo ([[DEC-016 Streaming, feedback por resposta e contexto de câmpus e curso]]) |
 | Feedback "Essa resposta ajudou?" | ✅ | Console hoje; tabela `interaction_feedback` quando o Supabase existir |

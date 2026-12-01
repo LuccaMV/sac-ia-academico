@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { getEnv } from "@/lib/server/env";
+import { comPainelDoPedido } from "@/lib/server/painel-navegador";
 import { verificarLink } from "@/lib/server/universidade-ficticia/api";
 import { listarUsuarios } from "@/lib/server/universidade-ficticia/api";
 import { gerarPdf } from "@/lib/server/universidade-ficticia/pdf";
@@ -12,14 +13,17 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/universi
   if (!secret) return new Response("Links de documento desativados.", { status: 503 });
 
   const params = request.nextUrl.searchParams;
-  const result = verificarLink({ documentoId: id, exp: params.get("exp"), sig: params.get("sig"), segredo: secret });
+  const result = comPainelDoPedido(request, () =>
+    verificarLink({ documentoId: id, exp: params.get("exp"), sig: params.get("sig"), segredo: secret }),
+  );
   if (!result.ok) {
     const text = result.motivo === "expirado" ? "Link expirado." : "Link inválido.";
     return new Response(text, { status: 403 });
   }
 
   const { documento } = result;
-  const pdf = await gerarPdf(documento, listarUsuarios().find((usuario) => usuario.id === documento.donoId));
+  const dono = comPainelDoPedido(request, () => listarUsuarios().find((usuario) => usuario.id === documento.donoId));
+  const pdf = await gerarPdf(documento, dono);
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",

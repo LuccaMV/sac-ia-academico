@@ -50,6 +50,7 @@ Voltar ao [[00 Índice]]. Como as peças se ligam: [[Fluxo do chat]].
 | `lib/server/universidade-ficticia/grade.ts` | Grade simulada, só para quem entrou com matrícula |
 | `app/dashboard/page.tsx`, `components/dashboard/` | Dashboard da secretaria, só na demonstração |
 | `app/api/painel/route.ts`, `lib/server/painel.ts`, `lib/painel-tipos.ts` | API, armazenamento local e validação do dashboard |
+| `lib/server/painel-navegador.ts`, `lib/metricas-navegador.ts`, `lib/server/metricas-bateria.json` | Dashboard no site publicado: dados por visitante em cookies assinados e métricas |
 | `lib/server/universidade-ficticia/grade-inicial.ts`, `lib/turnos.ts` | Valores iniciais da grade simulada |
 | `lib/server/sessao.ts` | Cookie assinado da sessão simulada e hash do usuário para o log |
 | `lib/server/documentos.ts` | Ferramentas `buscar_documentos` e `gerar_link_documento` e classificação da ação do log |

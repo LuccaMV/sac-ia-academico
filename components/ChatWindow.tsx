@@ -10,6 +10,7 @@ import { SessionSelector } from "@/components/SessionSelector";
 import { StatusChip } from "@/components/StatusChip";
 import { hideTrailingSourceLine, splitLinks, splitMaskedData, splitSources } from "@/lib/chat-format";
 import { readChatEvents } from "@/lib/chat-stream";
+import { guardarMetricaNoNavegador } from "@/lib/metricas-navegador";
 import { parseAcademicContext } from "@/lib/academic-context";
 import { useAcademicContext } from "@/lib/use-academic-context";
 
@@ -169,8 +170,24 @@ function Conversation({ usuario, onExit }: { usuario: UsuarioSessao | null; onEx
           }));
         } else if (event.type === "done") {
           finished = true;
+          if (event.meta) {
+            guardarMetricaNoNavegador({
+              acao: event.meta.action,
+              perfil: usuario?.perfil ?? null,
+              latencyMs: event.meta.latencyMs,
+              modelo: event.meta.action === "refused_sensitive_rule" ? null : event.meta.llmModel,
+              documento: null,
+            });
+          }
         } else {
           failure = event.message;
+          guardarMetricaNoNavegador({
+            acao: "error",
+            perfil: usuario?.perfil ?? null,
+            latencyMs: 0,
+            modelo: null,
+            documento: null,
+          });
         }
       }
     } catch (error) {

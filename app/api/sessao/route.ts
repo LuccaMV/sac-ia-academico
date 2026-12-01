@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getEnv } from "@/lib/server/env";
+import { comPainelDoPedido } from "@/lib/server/painel-navegador";
 import {
   COOKIE_SESSAO,
   cookieSessao,
@@ -23,7 +24,7 @@ export async function GET(request: Request) {
   const secret = getEnv().SESSION_SECRET;
   if (!secret) return Response.json({ usuario: null, disponivel: false });
   const id = lerValorSessao(lerCookie(request.headers.get("cookie"), COOKIE_SESSAO), secret);
-  const usuario = id ? buscarUsuario(id) : undefined;
+  const usuario = id ? comPainelDoPedido(request, () => buscarUsuario(id)) : undefined;
   return Response.json({
     disponivel: true,
     usuario: usuario ? { nome: usuario.nome, perfil: usuario.perfil, campus: usuario.campus, curso: usuario.curso ?? null } : null,
@@ -35,7 +36,9 @@ export async function POST(request: Request) {
   if (!secret) return semSegredo();
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
-  const usuario = parsed.success ? buscarPorMatricula(parsed.data.matricula) : undefined;
+  const usuario = parsed.success
+    ? comPainelDoPedido(request, () => buscarPorMatricula(parsed.data.matricula))
+    : undefined;
   if (!usuario) return Response.json({ error: "Matrícula não encontrada. Confira o número e tente de novo." }, { status: 400 });
 
   const seguro = new URL(request.url).protocol === "https:";

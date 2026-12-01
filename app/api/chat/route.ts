@@ -2,6 +2,7 @@ import { chatRequestSchema } from "@/lib/chat-request";
 import type { ChatStreamEvent } from "@/lib/chat-stream";
 import { prepareChat } from "@/lib/server/chat";
 import { getEnv } from "@/lib/server/env";
+import { comPainelDoPedido } from "@/lib/server/painel-navegador";
 import { COOKIE_SESSAO, lerCookie, lerValorSessao } from "@/lib/server/sessao";
 
 // Tempo máximo da função na Vercel: cabe a troca de modelos e as rodadas de ferramenta.
@@ -9,13 +10,14 @@ export const maxDuration = 60;
 
 // Converte os eventos em NDJSON (um JSON por linha). O stream é puxado sob demanda;
 // se o navegador cancelar, o gerador é encerrado e grava o log.
-function toNdjsonStream(events: AsyncGenerator<ChatStreamEvent>): ReadableStream<Uint8Array> {
+// Cada passo roda com os dados do painel do visitante, porque as ferramentas são chamadas durante o stream.
+function toNdjsonStream(request: Request, events: AsyncGenerator<ChatStreamEvent>): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
   let cancelled = false;
   return new ReadableStream<Uint8Array>({
     async pull(controller) {
       try {
-        const { value, done } = await events.next();
+        const { value, done } = await comPainelDoPedido(request, () => events.next());
         // O navegador fechou a conexão enquanto a resposta era gerada.
         if (cancelled) return;
         if (done) {
@@ -31,7 +33,7 @@ function toNdjsonStream(events: AsyncGenerator<ChatStreamEvent>): ReadableStream
     },
     async cancel() {
       cancelled = true;
-      await events.return(undefined);
+      await comPainelDoPedido(request, () => events.return(undefined));
     },
   });
 }
@@ -54,12 +56,14 @@ export async function POST(request: Request) {
     const usuarioId = secret
       ? lerValorSessao(lerCookie(request.headers.get("cookie"), COOKIE_SESSAO), secret)
       : null;
-    const chat = await prepareChat({
-      ...parsed.data,
-      usuarioId,
-      teste: request.headers.get("x-sac-teste") === "bateria",
-    });
-    return new Response(toNdjsonStream(chat.events(request.signal)), {
+    const chat = await comPainelDoPedido(request, () =>
+      prepareChat({
+        ...parsed.data,
+        usuarioId,
+        teste: request.headers.get("x-sac-teste") === "bateria",
+      }),
+    );
+    return new Response(toNdjsonStream(request, chat.events(request.signal)), {
       headers: {
         "Content-Type": "application/x-ndjson; charset=utf-8",
         "Cache-Control": "no-cache, no-transform",

@@ -18,17 +18,21 @@ import {
   type MetricaPainel,
   type MudancaPainel,
 } from "@/lib/painel-tipos";
+import metricasDaBateria from "./metricas-bateria.json";
+import { estadoDoNavegador, guardarNoNavegador, usaNavegador } from "./painel-navegador";
 import { DOCUMENTOS, USUARIOS } from "./universidade-ficticia/dados";
 import { GRADE_INICIAL } from "./universidade-ficticia/grade-inicial";
 
 // Armazenamento do painel da secretaria (DEC-022). Existe só na versão de demonstração: um arquivo
-// local, fora do Git. Desligado, o sistema usa os dados iniciais do código.
+// local, fora do Git, ou os cookies de cada visitante no site publicado (DEC-023). Desligado, o sistema usa os dados iniciais do código.
 
 const MAX_HISTORICO = 200;
+// Cabe menos nos cookies do site publicado.
+const MAX_HISTORICO_NAVEGADOR = 20;
 
-// Na Vercel fica sempre desligado: o disco de lá não guarda alterações e o site é público.
+// No site publicado, os dados ficam em cookies assinados: sem o segredo, o painel não abre.
 export function painelAtivo(): boolean {
-  return process.env.PAINEL_DEMO === "true" && !process.env.VERCEL;
+  return process.env.PAINEL_DEMO === "true" && (!usaNavegador() || Boolean(process.env.SESSION_SECRET));
 }
 
 function pasta(): string {
@@ -57,7 +61,9 @@ export function estadoInicial(): EstadoPainel {
 }
 
 export function lerEstado(): EstadoPainel {
-  if (!painelAtivo() || !existsSync(arquivo())) return estadoInicial();
+  if (!painelAtivo()) return estadoInicial();
+  if (usaNavegador()) return estadoDoNavegador() ?? estadoInicial();
+  if (!existsSync(arquivo())) return estadoInicial();
   try {
     const salvo = JSON.parse(readFileSync(arquivo(), "utf8")) as Partial<EstadoPainel>;
     const inicial = estadoInicial();
@@ -78,6 +84,7 @@ export function lerEstado(): EstadoPainel {
 
 // Grava em um arquivo temporário e troca, para nunca ficar pela metade.
 function gravar(estado: EstadoPainel): void {
+  if (usaNavegador()) return guardarNoNavegador(estado);
   mkdirSync(pasta(), { recursive: true });
   const temporario = `${arquivo()}.tmp`;
   writeFileSync(temporario, JSON.stringify(estado, null, 2), "utf8");
@@ -149,11 +156,11 @@ export function executar(acao: AcaoPainel, agora = new Date()): ResultadoPainel 
   const estado = lerEstado();
   const registrar = (alvo: string, resumo: string) => {
     const mudanca: MudancaPainel = { em: agora.toISOString(), alvo, resumo };
-    estado.historico = [mudanca, ...estado.historico].slice(0, MAX_HISTORICO);
+    estado.historico = [mudanca, ...estado.historico].slice(0, usaNavegador() ? MAX_HISTORICO_NAVEGADOR : MAX_HISTORICO);
   };
 
   if (acao.acao === "restaurar") {
-    if (existsSync(arquivo())) copyFileSync(arquivo(), `${arquivo()}.anterior`);
+    if (!usaNavegador() && existsSync(arquivo())) copyFileSync(arquivo(), `${arquivo()}.anterior`);
     gravar(estadoInicial());
     return { ok: true };
   }
@@ -246,7 +253,7 @@ export function executar(acao: AcaoPainel, agora = new Date()): ResultadoPainel 
 
 // Métricas do painel: só números e rótulos, sem o texto das mensagens nem o identificador da pessoa.
 export function registrarMetrica(metrica: Omit<MetricaPainel, "em">): void {
-  if (!painelAtivo()) return;
+  if (!painelAtivo() || usaNavegador()) return;
   try {
     mkdirSync(pasta(), { recursive: true });
     appendFileSync(arquivoMetricas(), `${JSON.stringify({ em: new Date().toISOString(), ...metrica })}\n`, "utf8");
@@ -256,7 +263,10 @@ export function registrarMetrica(metrica: Omit<MetricaPainel, "em">): void {
 }
 
 export function lerMetricas(): MetricaPainel[] {
-  if (!painelAtivo() || !existsSync(arquivoMetricas())) return [];
+  if (!painelAtivo()) return [];
+  // No site publicado: a bateria de cenários. As perguntas do visitante ficam no navegador dele.
+  if (usaNavegador()) return metricasDaBateria;
+  if (!existsSync(arquivoMetricas())) return [];
   return readFileSync(arquivoMetricas(), "utf8")
     .split("\n")
     .filter(Boolean)

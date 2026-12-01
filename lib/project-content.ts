@@ -156,7 +156,7 @@ export const behaviors: { texto: string; status: BehaviorStatus; detalhe?: strin
 export const demoNote = {
   titulo: "Dashboard da secretaria",
   texto:
-    "Na versão de demonstração, um dashboard permite cadastrar usuários de teste, criar e editar documentos, alterar semestres e horários de cursos e acompanhar as interações do chat. Ele não faz parte da versão normal, na qual fica oculto, e não foi incluído na avaliação por cenários.",
+    "Nesta versão de demonstração, o botão Dashboard, no topo da página, abre um painel que permite cadastrar usuários de teste, criar e editar documentos, alterar semestres e horários de cursos e acompanhar as interações do chat. Ele existe somente para a demonstração: a versão final não terá acesso ao dashboard. O painel também não foi incluído na avaliação por cenários.",
 };
 
 // README, seção 5.5.
@@ -225,7 +225,7 @@ export const scope = {
     "Log estruturado de todas as interações",
     "Bateria de cenários de teste para a avaliação da pesquisa",
     "Teste exploratório de uso, com uma pessoa (realizado na versão anterior aos últimos ajustes)",
-    "Dashboard da secretaria, incluso apenas na versão de demonstração e oculto na versão normal",
+    "Dashboard da secretaria, incluso somente nesta demonstração e sem acesso na versão final",
   ],
   fora: [
     "Processamento de transações financeiras",

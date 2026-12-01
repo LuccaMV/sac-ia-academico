@@ -119,7 +119,8 @@ export type EstadoPainel = {
   historico: MudancaPainel[];
 };
 
-export type RespostaPainel = EstadoPainel & { metricas: MetricaPainel[] };
+// noNavegador: site publicado, com os dados de cada visitante no próprio navegador.
+export type RespostaPainel = EstadoPainel & { metricas: MetricaPainel[]; noNavegador: boolean };
 
 export function chaveCurso(campus: string, curso: string): string {
   return `${campus}|${curso}`;

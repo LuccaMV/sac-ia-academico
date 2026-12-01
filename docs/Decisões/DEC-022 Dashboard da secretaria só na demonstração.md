@@ -1,6 +1,6 @@
 ---
 tags: [decisao, demonstracao]
-status: aceita
+status: substituída em parte por DEC-023
 data: 2026-12-01
 ---
 
@@ -16,4 +16,4 @@ Voltar ao [[00 Índice]].
 
 **Consequências:** muda o "sem painel administrativo" do README. O painel não foi avaliado na bateria nem no teste com P1. Numa versão real, precisa de autenticação e banco.
 
-**Relacionadas:** [[DEC-021 Grade simulada e entrega automática de documento]], [[2026-12-01]]
+**Relacionadas:** [[DEC-021 Grade simulada e entrega automática de documento]], [[DEC-023 Dashboard no site publicado]], [[2026-12-01]]

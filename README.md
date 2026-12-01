@@ -135,7 +135,7 @@ Analisar a viabilidade e a eficácia da implementação do SAC IA Acadêmico com
 - **Processamento de transações financeiras** (pagamentos, negociações, emissão de cobranças).
 - Leitura ou interpretação do conteúdo dos arquivos pelo modelo de linguagem.
 - RAG com banco vetorial (ver [seção 16](#16-evoluções-futuras-fora-do-escopo-da-ic)).
-- Painel administrativo na versão normal: o dashboard da secretaria é incluso apenas na versão de demonstração e fica oculto fora dela. A curadoria e a consulta aos logs usam o repositório Git e o painel do Supabase.
+- Painel administrativo na versão final: o dashboard da secretaria é incluso apenas na demonstração, e a versão final não terá acesso a ele. A curadoria e a consulta aos logs usam o repositório Git e o painel do Supabase.
 - Integração com WhatsApp ou outros mensageiros.
 - Integração com o sistema acadêmico oficial da universidade, não disponível para o projeto.
 

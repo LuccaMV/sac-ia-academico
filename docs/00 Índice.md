@@ -38,6 +38,7 @@ Mapa do segundo cérebro do projeto. Comece por aqui. O Claude também consulta 
 - [[DEC-020 Testes com usuários no escopo]]
 - [[DEC-021 Grade simulada e entrega automática de documento]]
 - [[DEC-022 Dashboard da secretaria só na demonstração]]
+- [[DEC-023 Dashboard no site publicado]]
 
 ## Marca
 - [[Brand kit]]: pesquisa de referências, símbolo, cores, tipografia e regras de uso

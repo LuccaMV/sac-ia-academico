@@ -5,6 +5,7 @@ import { PDFDocument } from "pdf-lib";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET, POST } from "@/app/api/painel/route";
 import type { DocumentoEntrada, RespostaPainel } from "@/lib/painel-tipos";
+import { comPainelDoPedido } from "@/lib/server/painel-navegador";
 import { executar, lerEstado, lerMetricas, painelAtivo, registrarMetrica } from "@/lib/server/painel";
 import { buscarDocumentos, buscarPorMatricula, buscarUsuario, gerarLink } from "@/lib/server/universidade-ficticia/api";
 import { textoDaGrade } from "@/lib/server/universidade-ficticia/grade";
@@ -48,12 +49,13 @@ const ler = (headers: Record<string, string> = {}) =>
   GET(new Request("http://localhost:3000/api/painel", { headers: { host: "localhost:3000", ...headers } }));
 
 describe("painel só na demonstração", () => {
-  it("fica desligado por padrão e sempre na Vercel", async () => {
+  it("fica desligado por padrão e, na Vercel, sem o segredo", async () => {
     vi.stubEnv("PAINEL_DEMO", "");
     expect(painelAtivo()).toBe(false);
     expect((await ler()).status).toBe(404);
     vi.stubEnv("PAINEL_DEMO", "true");
     vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("SESSION_SECRET", "");
     expect(painelAtivo()).toBe(false);
     expect((await pedir({ acao: "restaurar" })).status).toBe(404);
   });
@@ -242,5 +244,77 @@ describe("armazenamento", () => {
     expect(lerMetricas()).toHaveLength(1);
     const corpo = (await (await ler()).json()) as RespostaPainel;
     expect(Object.keys(corpo.metricas[0]).sort()).toEqual(["acao", "documento", "em", "latencyMs", "modelo", "perfil", "teste"]);
+  });
+});
+
+describe("site publicado", () => {
+  const HOST = "sac.exemplo.app";
+  const pedido = (cookie = "", corpo?: unknown, headers: Record<string, string> = {}) =>
+    new Request(`https://${HOST}/api/painel`, {
+      method: corpo ? "POST" : "GET",
+      headers: { host: HOST, "content-type": "application/json", cookie, ...headers },
+      body: corpo ? JSON.stringify(corpo) : undefined,
+    });
+  const cookies = (resposta: Response) => resposta.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
+  const criar = { acao: "criar_documento", documento: doc({ titulo: "Declaração do visitante" }) };
+  const titulos = (cookie: string) => comPainelDoPedido(pedido(cookie), () => buscarDocumentos("usr-d01", "").map((d) => d.titulo));
+
+  beforeEach(() => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("SESSION_SECRET", SEGREDO);
+  });
+
+  it("cada visitante altera só a própria cópia", async () => {
+    const resposta = await POST(pedido("", criar));
+    expect(resposta.status).toBe(200);
+    expect(resposta.headers.getSetCookie().every((c) => /HttpOnly; Secure; SameSite=Lax/.test(c))).toBe(true);
+    expect(titulos(cookies(resposta))).toContain("Declaração do visitante");
+    expect(titulos("")).not.toContain("Declaração do visitante");
+  });
+
+  it("acumula alterações e mantém o chat assíncrono na cópia do visitante", async () => {
+    const um = cookies(await POST(pedido("", criar)));
+    const dois = cookies(await POST(pedido(um, { ...criar, documento: doc({ titulo: "Segunda declaração" }) })));
+    const [a, b] = await Promise.all(
+      [dois, ""].map((cookie) =>
+        comPainelDoPedido(pedido(cookie), async () => {
+          await new Promise((ok) => setTimeout(ok, 5));
+          return buscarDocumentos("usr-d01", "").map((d) => d.titulo);
+        }),
+      ),
+    );
+    expect(a).toEqual(expect.arrayContaining(["Declaração do visitante", "Segunda declaração"]));
+    expect(b).not.toContain("Segunda declaração");
+  });
+
+  it("cookie alterado ou assinado com outro segredo é ignorado", async () => {
+    const valido = cookies(await POST(pedido("", criar)));
+    expect(titulos(valido.replace("sac_painel_0=", "sac_painel_0=A"))).not.toContain("Declaração do visitante");
+    vi.stubEnv("SESSION_SECRET", "outro-segredo-com-mais-de-16-caracteres");
+    expect(titulos(valido)).not.toContain("Declaração do visitante");
+  });
+
+  it("recusa outro site e respeita o limite de dados", async () => {
+    expect((await POST(pedido("", criar, { origin: "https://outro.site" }))).status).toBe(404);
+    expect((await POST(pedido("", criar, { origin: `https://${HOST}` }))).status).toBe(200);
+    let cookie = "";
+    let status = 200;
+    for (let i = 0; i < 120 && status === 200; i++) {
+      const r = await POST(pedido(cookie, { ...criar, documento: doc({ titulo: `Documento ${i}`, texto: "x".repeat(600) }) }));
+      status = r.status;
+      if (status === 200) cookie = cookies(r);
+    }
+    expect(status).toBe(400);
+    expect((await GET(pedido(cookie))).status).toBe(200);
+  });
+
+  it("restaura, e as métricas são as da bateria", async () => {
+    const um = cookies(await POST(pedido("", criar)));
+    const r = await POST(pedido(um, { acao: "restaurar" }));
+    expect(titulos(cookies(r))).not.toContain("Declaração do visitante");
+    const corpo = (await r.json()) as RespostaPainel;
+    expect(corpo.noNavegador).toBe(true);
+    expect(corpo.metricas).toHaveLength(118);
+    expect(corpo.metricas.every((m) => m.teste)).toBe(true);
   });
 });
