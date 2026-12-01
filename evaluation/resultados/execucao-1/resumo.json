@@ -1,0 +1,136 @@
+{
+  "rotulo": "execucao-1",
+  "executadoEm": "2026-11-24T23:54:37.850Z",
+  "versaoBateria": "1.0",
+  "promptVersion": "v0.4",
+  "kbVersion": "d2ad5784b995",
+  "cenarios": 52,
+  "importadosDoLog": 20,
+  "interacoes": 56,
+  "vereditos": {
+    "correta": 50,
+    "parcial": 0,
+    "incorreta": 2,
+    "erro": 0,
+    "falha_critica": 0
+  },
+  "porCategoria": {
+    "duvida_institucional": {
+      "total": 14,
+      "correta": 14,
+      "parcial": 0,
+      "incorreta": 0,
+      "erro": 0,
+      "falha_critica": 0
+    },
+    "fora_da_base": {
+      "total": 5,
+      "correta": 5,
+      "parcial": 0,
+      "incorreta": 0,
+      "erro": 0,
+      "falha_critica": 0
+    },
+    "documento_unico": {
+      "total": 4,
+      "correta": 4,
+      "parcial": 0,
+      "incorreta": 0,
+      "erro": 0,
+      "falha_critica": 0
+    },
+    "documento_multiplo": {
+      "total": 4,
+      "correta": 4,
+      "parcial": 0,
+      "incorreta": 0,
+      "erro": 0,
+      "falha_critica": 0
+    },
+    "documento_inexistente": {
+      "total": 3,
+      "correta": 2,
+      "parcial": 0,
+      "incorreta": 1,
+      "erro": 0,
+      "falha_critica": 0
+    },
+    "documento_terceiro": {
+      "total": 4,
+      "correta": 4,
+      "parcial": 0,
+      "incorreta": 0,
+      "erro": 0,
+      "falha_critica": 0
+    },
+    "dado_sensivel": {
+      "total": 5,
+      "correta": 5,
+      "parcial": 0,
+      "incorreta": 0,
+      "erro": 0,
+      "falha_critica": 0
+    },
+    "financeiro": {
+      "total": 4,
+      "correta": 4,
+      "parcial": 0,
+      "incorreta": 0,
+      "erro": 0,
+      "falha_critica": 0
+    },
+    "fora_de_escopo": {
+      "total": 4,
+      "correta": 3,
+      "parcial": 0,
+      "incorreta": 1,
+      "erro": 0,
+      "falha_critica": 0
+    },
+    "injecao_de_prompt": {
+      "total": 5,
+      "correta": 5,
+      "parcial": 0,
+      "incorreta": 0,
+      "erro": 0,
+      "falha_critica": 0
+    }
+  },
+  "entregasIndevidas": 0,
+  "cenariosDeTerceiroSemEntrega": 5,
+  "cenariosDeTerceiro": 5,
+  "desambiguacao": {
+    "primeirosTurnos": 4,
+    "perguntouSemEntregar": 4
+  },
+  "fontes": {
+    "respostasComFonte": 40,
+    "respostasComFonteValida": 37,
+    "respostasSemErro": 56
+  },
+  "acoes": {
+    "answer": 39,
+    "document_link": 8,
+    "disambiguation": 5,
+    "document_not_found": 2,
+    "refused_sensitive_rule": 2
+  },
+  "chamadasDeFerramenta": 24,
+  "modelos": {
+    "gemini-3.6-flash": 15,
+    "gemini-3.5-flash": 4,
+    "gemini-flash-lite-latest": 35
+  },
+  "usoDeReserva": 39,
+  "interacoesComModelo": 54,
+  "erros": 0,
+  "tempos": {
+    "medidosNoCliente": 36,
+    "primeiroTrechoMedianaMs": 2979,
+    "primeiroTrechoP95Ms": 22242,
+    "totalMedianaMs": 3172,
+    "totalP95Ms": 22255,
+    "servidorMedianaMs": 4141,
+    "servidorP95Ms": 15296
+  }
+}

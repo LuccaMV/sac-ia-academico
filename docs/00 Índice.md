@@ -1,6 +1,6 @@
 ---
 tags: [indice]
-atualizado_em: 2026-09-14
+atualizado_em: 2026-12-01
 ---
 
 # SAC IA Acadêmico: índice
@@ -11,6 +11,7 @@ Mapa do segundo cérebro do projeto. Comece por aqui. O Claude também consulta 
 - [[Visão geral]]: o que é o MVP, escopo, equipe e prazos
 - [[Progresso]]: o que já foi feito em relação ao roadmap
 - [[Pendências]]: tudo que ainda falta decidir, conseguir ou revisar
+- [[Submissão Revista UNIFENAS]]: o que enviar para publicar o artigo do TCC
 - [[README]]: documento formal para a banca
 - [[relatorio-ic.pdf|Relatório de IC (PDF)]] e [[Relatório IC (texto extraído)]]
 
@@ -32,6 +33,10 @@ Mapa do segundo cérebro do projeto. Comece por aqui. O Claude também consulta 
 - [[DEC-015 Base ampliada com todos os câmpus e nomes com função]]
 - [[DEC-016 Streaming, feedback por resposta e contexto de câmpus e curso]]
 - [[DEC-017 Repositório público no GitHub]]
+- [[DEC-018 API simulada da universidade fictícia e testes automatizados]]
+- [[DEC-019 Entrada por matrícula, novo chat e modelo mais rápido]]
+- [[DEC-020 Testes com usuários no escopo]]
+- [[DEC-021 Grade simulada e entrega automática de documento]]
 
 ## Marca
 - [[Brand kit]]: pesquisa de referências, símbolo, cores, tipografia e regras de uso
@@ -54,4 +59,4 @@ Mapa do segundo cérebro do projeto. Comece por aqui. O Claude também consulta 
 
 ## Referência
 - [[Glossário]]
-- Registro de sessões: [[2026-09-13]] · [[2026-09-14]] · [[2026-09-15]]
+- Registro de sessões: [[2026-09-13]] · [[2026-09-14]] · [[2026-09-15]] · [[2026-09-16]] · [[2026-10-24]] · [[2026-10-26]] · [[2026-11-10]] · [[2026-11-12]] · [[2026-11-17]] · [[2026-11-24]] · [[2026-12-01]]

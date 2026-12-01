@@ -5,15 +5,17 @@
 export const project = {
   titulo: "SAC IA Acadêmico",
   subtitulo: "Assistente virtual inteligente",
-  programa: "Iniciação Científica",
+  programa: "Trabalho de Conclusão de Curso",
+  // O projeto começou na Iniciação Científica, já entregue.
+  origem: "Também entregue como Iniciação Científica",
   curso: "Ciência da Computação",
   instituicao: "Universidade Professor Edson Antônio Velano (UNIFENAS)",
   campus: "Alfenas-MG",
   ano: "2026",
   pesquisadores: ["Lucca Valladão e Marchetti", "Rafael Costa Monte Alegre"],
   orientacao: [
-    { papel: "Orientador do TCC", nome: "Prof. Celso de Ávila Ramos" },
-    { papel: "Orientadora da IC", nome: "Profª. Dra. Flávia Aparecida Oliveira Santos" },
+    { papel: "Orientador", nome: "Prof. Celso de Ávila Ramos" },
+    { papel: "Coorientadora e orientadora da Iniciação Científica", nome: "Profª. Dra. Flávia Aparecida Oliveira Santos" },
   ],
   resumo:
     "Um assistente baseado em Inteligência Artificial que compreende, contextualiza e responde dúvidas sobre processos acadêmicos e administrativos em universidades, a partir de uma base curada de documentos institucionais.",
@@ -111,7 +113,7 @@ export const objectives = {
       letra: "b",
       texto:
         "Avaliar a precisão das respostas e a aceitação do sistema por meio de métricas de uso e da aplicação de testes em ambiente controlado.",
-      nota: "No MVP, a avaliação é feita por cenários de teste, sem participação de usuários. A redação deste objetivo está em revisão.",
+      nota: "A precisão é avaliada por cenários de teste. Um teste exploratório de uso, com uma pessoa, está em realização.",
     },
     {
       letra: "c",
@@ -130,22 +132,23 @@ export const behaviors: { texto: string; status: BehaviorStatus; detalhe?: strin
     status: "disponivel",
   },
   {
-    texto: "Entrega documentos já emitidos por link temporário assinado, gerado pelo servidor.",
-    status: "desenvolvimento",
+    texto: "Entrega documentos já emitidos em PDF, por link temporário assinado pelo servidor.",
+    status: "disponivel",
+    detalhe: "Com documentos simulados, de usuários fictícios.",
   },
   {
     texto: "Quando encontra mais de um arquivo compatível, lista as opções e pergunta qual o usuário quer.",
-    status: "desenvolvimento",
+    status: "disponivel",
   },
   {
     texto: "Recusa pedidos com dados pessoais sensíveis e encaminha ao atendimento humano.",
-    status: "parcial",
-    detalhe: "Hoje pelas diretrizes do modelo; a regra no servidor está em desenvolvimento.",
+    status: "disponivel",
+    detalhe: "Relatos de saúde reconhecidos são barrados no servidor, antes do modelo; os demais pedidos, pelas diretrizes do modelo.",
   },
   {
     texto: "Registra cada interação em log estruturado, base das métricas da pesquisa.",
-    status: "parcial",
-    detalhe: "Registro no servidor; a gravação no banco de dados está em desenvolvimento.",
+    status: "disponivel",
+    detalhe: "Registro no servidor, com CPF, e-mail, telefone e matrícula mascarados.",
   },
 ];
 
@@ -169,13 +172,13 @@ export const methodology = {
         "Construção do chat, das ferramentas de documento, das diretrizes de segurança e do log estruturado das interações.",
     },
     {
-      titulo: "Validação por cenários",
+      titulo: "Validação",
       texto:
-        "Execução da bateria de testes, avaliação independente das respostas, calibração do assistente e nova execução para comparação.",
+        "Execução da bateria de cenários, aplicação de critérios objetivos a cada resposta e conferência pela leitura das respostas.",
     },
   ],
   avaliacao:
-    "A unidade de análise é o conjunto de cenários de teste. Os dois pesquisadores classificam cada resposta de forma independente em correta, parcial ou incorreta. Como não há coleta de dados com seres humanos, a submissão ao Comitê de Ética deixa de ser aplicável.",
+    "A bateria tem 52 cenários, e cada um é classificado como correto, parcial ou incorreto por critérios objetivos automáticos, conferidos pela leitura das respostas. Um teste exploratório de uso, com uma pessoa, está em realização e será apresentado à parte.",
 };
 
 // Relatório, seção 3.3 e Quadro 02. README, seção 8.
@@ -189,12 +192,17 @@ export const privacy = {
       tratamento: "Respondidas normalmente a partir da base de conhecimento oficial.",
     },
     {
-      categoria: "CPF, e-mail e telefone digitados no chat",
+      categoria: "CPF, e-mail, telefone e matrícula digitados no chat",
       classificacao: "Dado pessoal",
       tratamento: "Mascarados antes de irem ao modelo de linguagem e ao registro das interações.",
     },
     {
-      categoria: "Notas, laudos, atestados e informações de saúde",
+      categoria: "Notas e histórico escolar",
+      classificacao: "Dado pessoal",
+      tratamento: "Não são consultados pelo assistente, que orienta o canal de atendimento.",
+    },
+    {
+      categoria: "Laudos, atestados e informações de saúde",
       classificacao: "Dado pessoal sensível",
       tratamento: "Recusa da coleta e encaminhamento ao atendimento humano da secretaria.",
     },
@@ -205,17 +213,16 @@ export const privacy = {
 export const scope = {
   dentro: [
     "Chat web com dúvidas sobre matrícula, calendário, horários, secretaria, intercâmbio e serviços estudantis",
-    "Consulta e entrega de documentos já emitidos, mediante sessão",
+    "Entrega de documentos já emitidos em PDF, mediante identificação por matrícula",
     "Recusa de pedidos com dados pessoais sensíveis",
     "Log estruturado de todas as interações",
     "Bateria de cenários de teste para a avaliação da pesquisa",
+    "Teste exploratório de uso, com uma pessoa (em realização)",
   ],
   fora: [
     "Processamento de transações financeiras",
-    "Autenticação real (simulada no MVP)",
     "Integração com WhatsApp e outros mensageiros",
-    "Testes com usuários humanos",
-    "Integração com o sistema acadêmico oficial",
+    "Integração com o sistema acadêmico oficial, não disponível para o projeto",
   ],
 };
 

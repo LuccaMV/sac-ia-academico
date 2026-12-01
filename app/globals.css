@@ -96,6 +96,35 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Folha com o canto dobrado a 45 graus, como no símbolo da marca. */
+.sheet {
+  --fold: 20px;
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+}
+
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: var(--fold);
+  height: var(--fold);
+  border-bottom-left-radius: 5px;
+  background: var(--line);
+  transition: background-color 0.2s ease;
+}
+
+.sheet:hover::after,
+.sheet-open::after {
+  background: var(--accent);
+}
+
+/* O recorte esconde o contorno externo do foco: aqui ele fica por dentro. */
+.sheet:focus-visible {
+  outline-offset: -3px;
+}
+
 ::selection {
   background: var(--accent-soft);
   color: var(--ink);

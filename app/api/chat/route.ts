@@ -1,51 +1,36 @@
-import { z } from "zod";
-import { CAMPUS_OPTIONS, isCourseOffered } from "@/lib/academic-context";
+import { chatRequestSchema } from "@/lib/chat-request";
 import type { ChatStreamEvent } from "@/lib/chat-stream";
 import { prepareChat } from "@/lib/server/chat";
+import { getEnv } from "@/lib/server/env";
+import { COOKIE_SESSAO, lerCookie, lerValorSessao } from "@/lib/server/sessao";
 
-const contextSchema = z
-  .object({
-    campus: z.enum(CAMPUS_OPTIONS),
-    curso: z.string().min(1).max(80).optional(),
-  })
-  .refine((context) => !context.curso || isCourseOffered(context.campus, context.curso), {
-    message: "Curso não oferecido no câmpus informado.",
-  });
-
-const bodySchema = z.object({
-  conversationId: z.uuid(),
-  message: z.string().trim().min(1).max(2000),
-  history: z
-    .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().max(8000),
-      }),
-    )
-    .max(50)
-    .default([]),
-  context: contextSchema.optional(),
-});
+// Tempo máximo da função na Vercel: cabe a troca de modelos e as rodadas de ferramenta.
+export const maxDuration = 60;
 
 // Converte os eventos em NDJSON (um JSON por linha). O stream é puxado sob demanda;
 // se o navegador cancelar, o gerador é encerrado e grava o log.
 function toNdjsonStream(events: AsyncGenerator<ChatStreamEvent>): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
+  let cancelled = false;
   return new ReadableStream<Uint8Array>({
     async pull(controller) {
       try {
         const { value, done } = await events.next();
+        // O navegador fechou a conexão enquanto a resposta era gerada.
+        if (cancelled) return;
         if (done) {
           controller.close();
         } else {
           controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`));
         }
       } catch (error) {
+        if (cancelled) return;
         console.error("[api/chat] falha no stream:", error);
         controller.error(error);
       }
     },
     async cancel() {
+      cancelled = true;
       await events.return(undefined);
     },
   });
@@ -59,13 +44,17 @@ export async function POST(request: Request) {
     return Response.json({ error: "Corpo da requisição não é um JSON válido." }, { status: 400 });
   }
 
-  const parsed = bodySchema.safeParse(body);
+  const parsed = chatRequestSchema.safeParse(body);
   if (!parsed.success) {
     return Response.json({ error: "Requisição inválida." }, { status: 400 });
   }
 
   try {
-    const chat = await prepareChat(parsed.data);
+    const secret = getEnv().SESSION_SECRET;
+    const usuarioId = secret
+      ? lerValorSessao(lerCookie(request.headers.get("cookie"), COOKIE_SESSAO), secret)
+      : null;
+    const chat = await prepareChat({ ...parsed.data, usuarioId });
     return new Response(toNdjsonStream(chat.events(request.signal)), {
       headers: {
         "Content-Type": "application/x-ndjson; charset=utf-8",

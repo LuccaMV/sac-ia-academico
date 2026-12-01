@@ -209,7 +209,7 @@ export default async function ProjectPage() {
             ))}
           </div>
           <p className="mt-6 text-muted">
-            {project.programa} em {project.curso} · {project.instituicao} · câmpus {project.campus} · {project.ano}
+            {project.programa} em {project.curso} · {project.instituicao} · câmpus {project.campus} · {project.ano}. {project.origem}.
           </p>
         </Section>
 
@@ -255,7 +255,7 @@ export default async function ProjectPage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between">
           <BrandLockup markSize={28} />
           <p className="font-mono text-[11px] tracking-wide text-muted">
-            {project.programa} · UNIFENAS · {project.campus} · {project.ano}
+            {project.programa} · UNIFENAS · {project.campus} · {project.ano} · {project.origem}
           </p>
         </div>
       </footer>
@@ -271,6 +271,7 @@ function Hero() {
           <Eyebrow>
             {project.programa} · {project.curso} · UNIFENAS {project.campus}
           </Eyebrow>
+          <p className="mt-2 text-sm text-muted">{project.origem}</p>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-ink sm:text-6xl">
             {project.titulo}
             <span className="mt-2 block text-accent-ink">{project.subtitulo}</span>

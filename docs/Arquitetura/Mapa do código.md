@@ -1,6 +1,6 @@
 ---
 tags: [arquitetura, codigo]
-atualizado_em: 2026-09-14
+atualizado_em: 2026-11-24
 ---
 
 # Mapa do código
@@ -27,7 +27,7 @@ Voltar ao [[00 Índice]]. Como as peças se ligam: [[Fluxo do chat]].
 | `app/layout.tsx` | Layout raiz: pt-BR, fontes Manrope e IBM Plex Mono, script de tema no `<head>`, `themeColor` |
 | `app/globals.css` | Tokens de cor do brand kit para dia e noite ([[DEC-013 Modo dia e noite com data-theme]]) |
 | `app/icon.svg` | Favicon com o símbolo |
-| `components/ChatWindow.tsx` | Interface do chat: capa, balões com texto chegando em tempo real, chips de fonte e proteção, botões de feedback, seletor de contexto e caixa de envio |
+| `components/ChatWindow.tsx` | Interface do chat: capa, balões com texto chegando em tempo real, chips de fonte e proteção, cartão do documento entregue, botões de feedback, seletores de usuário e de contexto e caixa de envio |
 | `components/ThemeToggle.tsx` | Botão de modo dia e noite |
 | `components/brand/BrandMark.tsx` | Símbolo em SVG, com cores que acompanham o tema |
 | `components/brand/BrandLockup.tsx` | Assinatura "SAC IA / ACADÊMICO" |
@@ -36,16 +36,35 @@ Voltar ao [[00 Índice]]. Como as peças se ligam: [[Fluxo do chat]].
 | `lib/theme.ts` | Leitura, gravação e aplicação do tema; script inline |
 | `lib/chat-format.ts` | Separa a linha "Fonte:" da resposta (e a esconde durante o streaming) e os marcadores `[CPF]`, `[EMAIL]` e `[TELEFONE]` |
 | `lib/server/env.ts` | Valida variáveis de ambiente com Zod |
-| `lib/server/chat.ts` | Orquestra anonimização, base, prompt e modelo; gera os eventos do stream e grava o log no fim |
+| `lib/server/chat.ts` | Orquestra regra de sensíveis, anonimização, sessão, base, prompt, modelo e ferramentas; gera os eventos do stream (inclusive `document`) e grava o log no fim |
 | `lib/server/knowledge-base.ts` | Lê e valida a base, remove comentários, calcula `kb_version` |
 | `lib/server/prompt.ts` | Preenche `{perfil}`, `{contexto}` e `{base_de_conhecimento}` no prompt |
 | `lib/server/llm/provider.ts` | Interface `LLMProvider` (resposta em trechos) e `LLMError` |
-| `lib/server/llm/gemini.ts` | Implementação com Gemini ([[DEC-012 Gemini 3.6 Flash substitui o 2.5 Flash]]) |
+| `lib/server/llm/gemini.ts` | Implementação com Gemini ([[DEC-012 Gemini 3.6 Flash substitui o 2.5 Flash]]): troca de modelo em 429, 5xx ou 8 s sem primeiro trecho; laço de chamada de funções com nova tentativa no mesmo modelo |
 | `lib/server/llm/index.ts` | Escolhe o provedor (futuro fallback) |
-| `lib/server/guardrails/pii-redactor.ts` | Mascara CPF, e-mail e telefone |
+| `lib/server/guardrails/pii-redactor.ts` | Mascara CPF, e-mail, telefone e matrícula fictícia (mensagem e todo o histórico) |
+| `lib/server/guardrails/sensitive-rule.ts` | Regra de dados sensíveis antes do modelo: revelação de dado de saúde vira resposta fixa ([[DEC-018 API simulada da universidade fictícia e testes automatizados]]) |
+| `lib/server/universidade-ficticia/dados.ts` | Usuários e documentos sintéticos da universidade fictícia |
+| `lib/server/universidade-ficticia/api.ts` | Busca de documentos, verificação de posse, link assinado (HMAC) e verificação do link |
+| `lib/server/universidade-ficticia/pdf.ts` | Gera o PDF do documento fictício, marcado como simulado |
+| `lib/server/universidade-ficticia/grade.ts` | Grade simulada, só para quem entrou com matrícula |
+| `lib/server/sessao.ts` | Cookie assinado da sessão simulada e hash do usuário para o log |
+| `lib/server/documentos.ts` | Ferramentas `buscar_documentos` e `gerar_link_documento` e classificação da ação do log |
+| `lib/chat-request.ts` | Esquema Zod da requisição do chat (fora da rota para ser testado) |
+| `app/api/sessao/route.ts` | GET, POST e DELETE da sessão simulada |
+| `app/api/universidade-ficticia/usuarios/route.ts` | Lista os usuários fictícios, sem identificador nem matrícula |
+| `app/api/universidade-ficticia/arquivos/[id]/route.ts` | Entrega o arquivo fictício se o link assinado for válido |
+| `components/SessionEntry.tsx` | Tela de entrada do chat: matrícula ou código de funcionário |
+| `components/SessionSelector.tsx` | Usuário da conversa e botão de sair |
+| `components/ConfirmDialog.tsx` | Pop-up de confirmação (novo chat e saída) |
+| `tests/*.test.ts`, `vitest.config.mts` | 119 testes unitários (Vitest 4) |
+| `evaluation/cenarios.json` | 52 cenários em 10 categorias, com critérios por turno |
+| `evaluation/run-battery.mjs` | Executa a bateria pelo fluxo do chat, avalia, grava `parcial.jsonl`, resumo e planilhas; `--retomar` e `--importar-log` |
+| `evaluation/kappa.mjs` | Concordância e Kappa de Cohen entre duas planilhas de vereditos |
+| `evaluation/resultados/` | Resultados reais: testes unitários, cobertura e a execução `execucao-1` |
 | `lib/server/logger.ts` | Log estruturado e feedback: console ou tabelas `interaction_logs` e `interaction_feedback` |
 | `lib/server/supabase.ts` | Cliente Supabase com chave secreta, só no servidor |
-| `prompts/system-prompt.md` | System prompt v0.3: todos os câmpus, contexto de câmpus e curso escolhido no chat, nomes só com função ([[prompts/system-prompt]], [[DEC-015 Base ampliada com todos os câmpus e nomes com função]]) |
+| `prompts/system-prompt.md` | System prompt v0.4 (regras de documentos) sobre a v0.3: todos os câmpus, contexto de câmpus e curso escolhido no chat, nomes só com função ([[prompts/system-prompt]], [[DEC-015 Base ampliada com todos os câmpus e nomes com função]]) |
 | `knowledge-base/*.md` | Base de conhecimento, 12 temas ([[Como editar a base de conhecimento]]) |
 | `img_base_conhecimento/` | Fotos de documentos para transcrição; não vão para o modelo ([[img_base_conhecimento/README]]) |
 | `supabase/migrations/0001_init.sql` | Tabelas, índices e RLS |
@@ -58,12 +77,7 @@ Voltar ao [[00 Índice]]. Como as peças se ligam: [[Fluxo do chat]].
 
 | Arquivo | Dia do roadmap |
 |---|---|
-| `app/api/session/route.ts`, `app/api/simulated-users/route.ts`, `lib/server/session.ts` | 3 |
-| `lib/server/tools/buscar-documentos.ts`, `lib/server/tools/gerar-link-documento.ts`, `components/DocumentLinkCard.tsx` | 6 |
-| `lib/server/guardrails/sensitive-rule.ts` | 8 |
 | `lib/server/llm/groq.ts` | 10 |
-| `evaluation/cenarios.json`, `evaluation/run-scenarios.ts` | 11 |
-| `tests/unit/` | 12 |
 | `supabase/seed.sql` | 2 |
 
 Andamento em [[Progresso]].

@@ -12,6 +12,8 @@ const RULES: { pattern: RegExp; token: string }[] = [
     pattern: /(?:\(\d{2}\)\s?|\b\d{2}\s)(?:9\d{4}|\d{4})-?\d{4}\b|\b9\d{4}-?\d{4}\b/g,
     token: "[TELEFONE]",
   },
+  // Matrículas da universidade fictícia (perfil 1 a 3 + 026 + sequência).
+  { pattern: /\b[123]026\d{3}\b/g, token: "[MATRICULA]" },
   // [PENDENTE: formato da matrícula / RA da UNIFENAS]
 ];
 

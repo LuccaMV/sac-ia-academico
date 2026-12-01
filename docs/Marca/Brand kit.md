@@ -57,7 +57,7 @@ Ranking usado para escolher as "maiores": QS e THE colocam USP, Unicamp, UFRJ, U
 ## Assinatura
 - Linha 1: "SAC IA", em Manrope ExtraBold (800).
 - Linha 2: "ACADÊMICO", em Manrope SemiBold (600), ciano, com espaçamento largo, ecoando o "UNIVERSIDADE" da UNIFENAS.
-- Linha de endosso: "Iniciação Científica · UNIFENAS · Alfenas-MG".
+- Linha de endosso: "Trabalho de Conclusão de Curso · UNIFENAS · Alfenas-MG".
 
 ## Cores
 
@@ -112,7 +112,7 @@ Marinho, ciano e noturno vêm do logo e do site da UNIFENAS. Névoa, âmbar e co
 | Chip de proteção | Aparece quando o servidor mascarou CPF, e-mail ou telefone |
 | Chip de rascunho | "Base em conferência", enquanto a base usada tiver arquivos em rascunho |
 | Estado de erro (coral) | Balão "Sem resposta" |
-| Endosso | Rodapé "Iniciação Científica · UNIFENAS · Alfenas-MG" |
+| Endosso | Rodapé "Trabalho de Conclusão de Curso · UNIFENAS · Alfenas-MG" |
 
 **Ainda não aplicado:**
 - Chip de **recusa** ("Encaminhado à secretaria"). Hoje as recusas são feitas pelo prompt, e o backend não sabe quando houve uma; o chip depende da regra de sensíveis do dia 8 ([[Progresso]]).

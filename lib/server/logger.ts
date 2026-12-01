@@ -1,4 +1,5 @@
 import "server-only";
+import { appendFile } from "node:fs/promises";
 import type { AcademicContext } from "@/lib/academic-context";
 import { getSupabaseAdmin } from "./supabase";
 
@@ -24,6 +25,10 @@ export type InteractionLog = {
   assistantMessageRedacted: string | null;
   action: InteractionAction;
   guardrailFlags: string[];
+  // Ferramentas que o modelo pediu e o resultado no servidor (sem argumentos de usuário).
+  toolCalls: { name: string; status: string; results?: number }[];
+  // Documento entregue por link, quando houver (o link em si nunca é gravado).
+  documentDelivered: string | null;
   llmProvider: string | null;
   llmModel: string | null;
   usedFallback: boolean;
@@ -40,6 +45,15 @@ export type FeedbackLog = {
 };
 
 export async function logInteraction(entry: InteractionLog): Promise<void> {
+  const file = process.env.INTERACTION_LOG_FILE;
+  if (file) {
+    // Arquivo local, um JSON por linha, para as métricas da bateria enquanto não há banco.
+    const line = `${JSON.stringify({ createdAt: new Date().toISOString(), ...entry })}\n`;
+    await appendFile(file, line, "utf8").catch((error) =>
+      console.error("[interaction] falha ao gravar o arquivo de log:", error),
+    );
+  }
+
   const supabase = getSupabaseAdmin();
 
   if (!supabase || !entry.userHash || !entry.userProfile) {
@@ -57,6 +71,8 @@ export async function logInteraction(entry: InteractionLog): Promise<void> {
     assistant_message_redacted: entry.assistantMessageRedacted,
     action: entry.action,
     guardrail_flags: entry.guardrailFlags,
+    tool_calls: entry.toolCalls,
+    document_delivered: entry.documentDelivered,
     llm_provider: entry.llmProvider,
     llm_model: entry.llmModel,
     used_fallback: entry.usedFallback,

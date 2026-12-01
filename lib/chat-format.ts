@@ -40,11 +40,24 @@ export function hideTrailingSourceLine(text: string): string {
 export type TextPart = { kind: "text" | "masked"; value: string };
 
 // Marcadores gerados pela anonimização no servidor (lib/server/guardrails/pii-redactor.ts).
-const MASKED_TOKEN = /(\[(?:CPF|EMAIL|TELEFONE)\])/;
+const MASKED_TOKEN = /(\[(?:CPF|EMAIL|TELEFONE|MATRICULA)\])/;
 
 export function splitMaskedData(text: string): TextPart[] {
   return text
     .split(MASKED_TOKEN)
     .filter(Boolean)
     .map((value) => ({ kind: MASKED_TOKEN.test(value) ? "masked" : "text", value }));
+}
+
+export const PORTAL_DO_ALUNO = "https://aluno.unifenas.br";
+
+// Só http e https viram link. A pontuação final fica fora do endereço.
+export function splitLinks(text: string): { text: string; href?: string }[] {
+  return text
+    .split(/(https?:\/\/[^\s<>"()]*[^\s<>"().,;:!?]|Portal do Aluno)/)
+    .filter(Boolean)
+    .map((part) => {
+      if (part === "Portal do Aluno") return { text: part, href: PORTAL_DO_ALUNO };
+      return /^https?:\/\//.test(part) ? { text: part, href: part } : { text: part };
+    });
 }

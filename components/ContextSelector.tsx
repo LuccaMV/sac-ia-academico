@@ -59,7 +59,7 @@ export function ContextSelector({
   );
 }
 
-function PillSelect({
+export function PillSelect({
   label,
   value,
   active,

@@ -19,6 +19,8 @@ function loadTemplate(): Promise<string> {
 export async function buildSystemPrompt(params: {
   knowledgeBase: string;
   profile: string;
+  // Situação da sessão simulada e das ferramentas de documento.
+  session: string;
   // Câmpus e curso escolhidos no seletor do chat (ver lib/academic-context.ts).
   context: string;
 }): Promise<string> {
@@ -27,6 +29,7 @@ export async function buildSystemPrompt(params: {
   // interpretado como padrão especial do String.replace.
   return template
     .replace("{perfil}", () => params.profile)
+    .replace("{sessao}", () => params.session)
     .replace("{contexto}", () => params.context)
     .replace("{base_de_conhecimento}", () => params.knowledgeBase);
 }

@@ -8,6 +8,8 @@ data: 2026-09-13
 
 Voltar ao [[00 Índice]].
 
+**Atualização em 2026-12-01:** testes com usuários entraram no escopo ([[DEC-020 Testes com usuários no escopo]]).
+
 **Contexto:** o relatório de IC previa amostra de alunos, docentes e funcionários, termo de consentimento e questionários (SUS e Likert).
 
 **Decisão:** a unidade de análise passa a ser o conjunto de cenários de teste. Lucca e Rafael classificam cada resposta de forma independente em correta, parcial ou incorreta.

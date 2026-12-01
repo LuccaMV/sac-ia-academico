@@ -18,6 +18,7 @@ Voltar ao [[00 Índice]].
 - Os documentos pessoais do MVP são fictícios.
 - Situação atual: ainda não implementado ([[Progresso]]).
 - **Atualização em 2026-09-14:** a rota `/` virou a página do projeto ([[DEC-014 Página do projeto na raiz e chat em barra chat]]), então o seletor não ficará mais em `/`. A nova rota está em [[Pendências]].
+- **Atualização em 2026-12-01:** o seletor deu lugar à entrada por matrícula ([[DEC-019 Entrada por matrícula, novo chat e modelo mais rápido]]).
 
 **Relacionadas:** [[DEC-005 O modelo nunca recebe o identificador do usuário]], [[DEC-003 Avaliação por cenários, sem testes com humanos]]
 

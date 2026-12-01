@@ -17,6 +17,12 @@ Cada tipo de curso tem seu calendário. Se a pergunta não disser o curso ou a m
 - Medicina Alfenas: 1º ao 6º período e 7º ao 12º período.
 - Medicina Belo Horizonte: 1º ao 8º período e 9º ao 12º período.
 
+## Início do 2º semestre letivo de 2026, por tipo de curso
+- Presencial semestral, presencial modular e EAD: 17/08.
+- Medicina Alfenas, 1º ao 6º período: 03/08.
+- Medicina Alfenas, 7º ao 12º período (internato): 13/07.
+- Medicina Belo Horizonte, todos os períodos: a data de início não consta nesta base. Oriente a consultar o PDF do calendário em https://www.unifenas.br/medicina-belo-horizonte/ e não use a data de outro curso, de bloco ou de prazo da Tesouraria.
+
 ## Presencial semestral (exceto Medicina), 200 dias letivos
 - Janeiro: 01 Confraternização Universal; 02 a 31 férias/recesso acadêmico.
 - Fevereiro: 02 a 21 planejamento docente; 16 e 17 Carnaval (ponto facultativo); 18 Quarta-Feira de Cinzas (ponto facultativo); 23 início do 1º semestre letivo e do 1º bimestre.

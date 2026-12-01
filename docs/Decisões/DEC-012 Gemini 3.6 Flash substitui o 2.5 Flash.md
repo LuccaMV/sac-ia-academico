@@ -7,7 +7,9 @@ substitui: DEC-007
 
 # DEC-012 Gemini 3.6 Flash substitui o 2.5 Flash
 
-Voltar ao [[00 Índice]]. Substitui [[DEC-007 Gemini 2.5 Flash como modelo inicial]].
+Voltar ao [[00 Índice]].
+
+**Atualização em 2026-12-01:** o modelo principal mudou ([[DEC-019 Entrada por matrícula, novo chat e modelo mais rápido]]). Substitui [[DEC-007 Gemini 2.5 Flash como modelo inicial]].
 
 **Contexto:** no primeiro teste com a chave do Lucca, a API respondeu 404: o `gemini-2.5-flash` não está mais disponível para novos usuários. A própria mensagem de erro recomenda o `gemini-3.6-flash`.
 

@@ -1,9 +1,22 @@
 // Protocolo da rota /api/chat: NDJSON, com um evento JSON por linha.
-// start: a interação foi aceita · delta: trecho da resposta · done: resposta completa · error: falha.
+// start: a interação foi aceita · delta: trecho da resposta · document: link de documento gerado pelo
+// servidor (nunca passa pelo modelo) · done: resposta completa, com metadados do log · error: falha.
+export type ChatInteractionMeta = {
+  action: string;
+  llmModel: string | null;
+  usedFallback: boolean;
+  toolCalls: { name: string; status: string; results?: number }[];
+  guardrailFlags: string[];
+  promptVersion: string;
+  kbVersion: string;
+  latencyMs: number;
+};
+
 export type ChatStreamEvent =
   | { type: "start"; interactionId: string; protectedData: boolean }
   | { type: "delta"; text: string }
-  | { type: "done" }
+  | { type: "document"; titulo: string; url: string; expiraEm: string }
+  | { type: "done"; meta?: ChatInteractionMeta }
   | { type: "error"; message: string };
 
 export async function* readChatEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<ChatStreamEvent> {

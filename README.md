@@ -1,14 +1,14 @@
 # SAC IA Acadêmico: Assistente Virtual Inteligente
 
-> MVP introdutório de um chat web que responde dúvidas acadêmicas e administrativas da **UNIFENAS (campus Alfenas-MG)** e, quando o usuário pede um documento, localiza e entrega o arquivo com segurança. É o Produto Mínimo Viável do projeto de Iniciação Científica.
+> MVP introdutório de um chat web que responde dúvidas acadêmicas e administrativas da **UNIFENAS (campus Alfenas-MG)** e, quando o usuário pede um documento, localiza e entrega o arquivo com segurança. É o Produto Mínimo Viável do Trabalho de Conclusão de Curso, também entregue como Iniciação Científica.
 
 |                        |                                                                        |
 | ---------------------- | ---------------------------------------------------------------------- |
 | **Instituição**        | Universidade Professor Edson Antônio Velano (UNIFENAS), Alfenas-MG     |
 | **Curso**              | Ciência da Computação                                                  |
-| **Programa**           | Iniciação Científica (2026), continuada como Trabalho de Conclusão de Curso |
+| **Programa**           | Trabalho de Conclusão de Curso (2026), também entregue como Iniciação Científica |
 | **Pesquisadores**      | Lucca Valladão e Marchetti · Rafael Costa Monte Alegre                 |
-| **Orientação**         | Prof. Celso de Ávila Ramos (TCC) · Profª. Dra. Flávia Aparecida Oliveira Santos (IC) |
+| **Orientação**         | Prof. Celso de Ávila Ramos (orientador) · Profª. Dra. Flávia Aparecida Oliveira Santos (coorientadora e orientadora da Iniciação Científica) |
 | **Prazo**              | 2 meses até a entrega final                                            |
 | **Status**             | 🟡 MVP em desenvolvimento                                              |
 | **Restrição de custo** | 💸 **Apenas planos gratuitos** (LLM, banco, armazenamento, hospedagem) |
@@ -128,17 +128,16 @@ Analisar a viabilidade e a eficácia da implementação do SAC IA Acadêmico com
 - Recusa de pedidos envolvendo dados pessoais sensíveis, com encaminhamento ao atendimento humano.
 - Log estruturado de todas as interações.
 - Bateria de cenários de teste para a avaliação da pesquisa.
+- Teste exploratório de uso, com uma pessoa, em realização.
 
 ### Fora do escopo
 
 - **Processamento de transações financeiras** (pagamentos, negociações, emissão de cobranças).
-- **Autenticação real.** O MVP assume que a sessão chega validada pelo servidor institucional. Isso é **simulado por um seletor de perfil** (ver [seção 5.4](#54-sessão-simulada)).
 - Leitura ou interpretação do conteúdo dos arquivos pelo modelo de linguagem.
 - RAG com banco vetorial (ver [seção 16](#16-evoluções-futuras-fora-do-escopo-da-ic)).
-- Testes com usuários humanos, termo de consentimento e questionários.
 - Painel administrativo próprio. A curadoria e a consulta aos logs usam o repositório Git e o painel do Supabase.
 - Integração com WhatsApp ou outros mensageiros.
-- Integração com o sistema acadêmico oficial da universidade.
+- Integração com o sistema acadêmico oficial da universidade, não disponível para o projeto.
 
 ---
 
@@ -1043,5 +1042,5 @@ SILVA, Malcom F. B.; YAGUINUMA, Cristiane A.; SANTOS, Fábio J. J. dos; BOALIM, 
 ---
 
 <p align="center">
-  <b>SAC IA Acadêmico</b> · Iniciação Científica · Ciência da Computação · UNIFENAS Alfenas-MG · 2026
+  <b>SAC IA Acadêmico</b> · Trabalho de Conclusão de Curso · Também entregue como Iniciação Científica · Ciência da Computação · UNIFENAS Alfenas-MG · 2026
 </p>
