@@ -5,7 +5,7 @@ atualizado_em: 2026-12-01
 
 # Progresso
 
-Voltar ao [[00 Índice]]. Plano de referência: [[README#15.1 Dias 1 a 14: até a apresentação parcial]].
+Voltar ao [[00 Índice]]. Plano de referência: [[README#15. Histórico do desenvolvimento]].
 
 Legenda: ✅ feito · 🟡 parcial · ⬜ não iniciado
 

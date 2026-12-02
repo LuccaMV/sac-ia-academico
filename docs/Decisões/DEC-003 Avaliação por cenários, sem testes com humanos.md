@@ -23,4 +23,4 @@ Voltar ao [[00 Índice]].
 
 **Relacionadas:** [[DEC-004 Sessão simulada por seletor de perfil]], [[Relatório IC (texto extraído)]]
 
-**Onde aparece:** [[README#2.4 Metodologia (resumo)]], [[README#14. Avaliação e métricas da pesquisa]]
+**Onde aparece:** [[README#2.4 Metodologia (resumo)]], [[README#14. Avaliação e resultados]]

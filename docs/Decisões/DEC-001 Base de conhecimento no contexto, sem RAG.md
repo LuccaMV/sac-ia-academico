@@ -21,7 +21,7 @@ Voltar ao [[00 Índice]].
 **Consequências:**
 - Mais tokens por requisição e dependência da janela de contexto.
 - É preciso medir o tamanho da base ([[Pendências]]).
-- RAG passa a ser evolução futura ([[README#16. Evoluções futuras (fora do escopo da IC)]]).
+- RAG passa a ser evolução futura ([[README#16. Evoluções futuras]]).
 
 **Relacionadas:** [[DEC-007 Gemini 2.5 Flash como modelo inicial]], [[Como editar a base de conhecimento]], [[Fluxo do chat]]
 

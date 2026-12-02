@@ -5,7 +5,7 @@ atualizado_em: 2026-11-24
 
 # Pendências
 
-Voltar ao [[00 Índice]]. A versão formal fica em [[README#18. Pendências e decisões em aberto]]. Esta nota é a lista de trabalho: quando algo for resolvido, marque, escreva a data e a resposta, e atualize o README se a seção for afetada.
+Voltar ao [[00 Índice]]. A versão formal fica em [[README#18. Pendências]]. Esta nota é a lista de trabalho: quando algo for resolvido, marque, escreva a data e a resposta, e atualize o README se a seção for afetada.
 
 ## Com vocês (Lucca e Rafael)
 - [x] Criar a chave do Gemini e testar o chat ([[Passo a passo de configuração]]). 2026-09-14: chave no `.env.local`, chat respondendo com fonte citada.
@@ -67,9 +67,9 @@ Voltar ao [[00 Índice]]. A versão formal fica em [[README#18. Pendências e de
 - [ ] Commit das mudanças de 2026-11-24 (código, testes, bateria, docs) depois da revisão do Lucca
 
 ## Ajustes no README
-- [ ] Seção 7.3: mencionar `KB_ALLOW_DRAFTS` (rascunhos só em desenvolvimento)
-- [ ] Seção 12: incluir `docs/` como segundo cérebro e `.obsidian/` na estrutura
-- [ ] Seção 13.3: citar a chave secreta nova do Supabase (`sb_secret_...`)
+- [x] Seção 7.3: mencionar `KB_ALLOW_DRAFTS` (rascunhos só em desenvolvimento) (2026-12-02: README revisado por inteiro)
+- [x] Seção 12: incluir `docs/` como segundo cérebro e `.obsidian/` na estrutura (2026-12-02: README revisado por inteiro)
+- [x] Seção 13.3: citar a chave secreta nova do Supabase (`sb_secret_...`) (2026-12-02: README revisado por inteiro)
 - [x] Seção 7.2: temas reais da base. 2026-09-14: árvore trocada pelos 12 temas; seção 2.5 ajustada para nomes com função ([[DEC-015 Base ampliada com todos os câmpus e nomes com função]])
 - [ ] Seções 4 e 6: registrar a identidade visual e o modo dia e noite, entregues fora da lista P0 ([[DEC-011 Identidade visual endossada pela UNIFENAS]], [[DEC-013 Modo dia e noite com data-theme]])
 - [ ] Seção 6.1: trocar a fonte do app para Manrope e IBM Plex Mono e citar o modelo `gemini-3.6-flash`

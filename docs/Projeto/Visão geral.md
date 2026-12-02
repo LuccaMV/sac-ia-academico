@@ -20,7 +20,7 @@ MVP introdutório de um chat web que responde dúvidas acadêmicas e administrat
 - 2 semanas até a apresentação parcial
 - 2 meses até a entrega final
 - Datas exatas: ver [[Pendências]]
-- Plano dia a dia: [[README#15. Roadmap de desenvolvimento]] e andamento em [[Progresso]]
+- Plano dia a dia: [[README#15. Histórico do desenvolvimento]] e andamento em [[Progresso]]
 
 ## Comportamentos centrais
 1. Responder dúvidas a partir de uma base curada ([[DEC-001 Base de conhecimento no contexto, sem RAG]]).

@@ -1,6 +1,6 @@
 ---
 tags: [arquitetura, codigo]
-atualizado_em: 2026-11-24
+atualizado_em: 2026-12-02
 ---
 
 # Mapa do código
@@ -13,7 +13,7 @@ Voltar ao [[00 Índice]]. Como as peças se ligam: [[Fluxo do chat]].
 |---|---|
 | `app/page.tsx` | Página do projeto: motivação, problema, argumentação, objetivos, funcionamento, metodologia, LGPD, escopo, equipe e referências ([[DEC-014 Página do projeto na raiz e chat em barra chat]]) |
 | `lib/project-content.ts` | Textos da página do projeto, tirados do relatório de IC e do README, com a origem comentada |
-| `lib/preparation.ts` | Seção "Como a IA foi preparada" da página inicial: etapas, motivos para não treinar, versões do prompt e números lidos dos `resumo.json` das baterias ([[2026-12-02]]) |
+| `lib/preparation.ts` | Seção "Como a IA foi preparada" da página inicial: camadas de preparação, versões do prompt e números lidos dos `resumo.json` das baterias ([[2026-12-02]]) |
 | `app/chat/page.tsx` | Página do chat: cabeçalho comum e chip de base em conferência |
 | `components/SiteHeader.tsx` | Cabeçalho comum com assinatura, abas "Projeto" e "Chat" e botão de tema |
 | `components/StatusChip.tsx` | Chips de estado (fonte, proteção, atenção, erro, neutro) e aviso de base em conferência |
@@ -62,14 +62,14 @@ Voltar ao [[00 Índice]]. Como as peças se ligam: [[Fluxo do chat]].
 | `components/SessionEntry.tsx` | Tela de entrada do chat: matrícula ou código de funcionário |
 | `components/SessionSelector.tsx` | Usuário da conversa e botão de sair |
 | `components/ConfirmDialog.tsx` | Pop-up de confirmação (novo chat e saída) |
-| `tests/*.test.ts`, `vitest.config.mts` | 144 testes unitários (Vitest 4) |
+| `tests/*.test.ts`, `vitest.config.mts` | 149 testes unitários (Vitest 4) |
 | `evaluation/cenarios.json` | 52 cenários em 10 categorias, com critérios por turno |
 | `evaluation/run-battery.mjs` | Executa a bateria pelo fluxo do chat, avalia, grava `parcial.jsonl`, resumo e planilhas; `--retomar` e `--importar-log` |
 | `evaluation/kappa.mjs` | Concordância e Kappa de Cohen entre duas planilhas de vereditos |
 | `evaluation/resultados/` | Resultados reais: testes unitários, cobertura e as execuções (`execucao-1` a `execucao-3`; só os resumos vão para o Git) |
 | `lib/server/logger.ts` | Log estruturado e feedback: console ou tabelas `interaction_logs` e `interaction_feedback` |
 | `lib/server/supabase.ts` | Cliente Supabase com chave secreta, só no servidor |
-| `prompts/system-prompt.md` | System prompt v0.4 (regras de documentos) sobre a v0.3: todos os câmpus, contexto de câmpus e curso escolhido no chat, nomes só com função ([[prompts/system-prompt]], [[DEC-015 Base ampliada com todos os câmpus e nomes com função]]) |
+| `prompts/system-prompt.md` | System prompt v0.10: base, câmpus e curso, Portal do Aluno, pessoas, documentos, privacidade com frases fixas, limites e estilo ([[prompts/system-prompt]], [[DEC-015 Base ampliada com todos os câmpus e nomes com função]]) |
 | `knowledge-base/*.md` | Base de conhecimento, 12 temas ([[Como editar a base de conhecimento]]) |
 | `img_base_conhecimento/` | Fotos de documentos para transcrição; não vão para o modelo ([[img_base_conhecimento/README]]) |
 | `supabase/migrations/0001_init.sql` | Tabelas, índices e RLS |

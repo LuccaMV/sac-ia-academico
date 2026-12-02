@@ -25,4 +25,4 @@ Voltar ao [[00 Índice]].
 
 **Relacionadas:** [[DEC-005 O modelo nunca recebe o identificador do usuário]], [[Segurança e privacidade]]
 
-**Onde aparece:** [[README#10.2 Storage]], `supabase/migrations/0001_init.sql`
+**Onde aparece:** [[README#10.1 Universidade fictícia]], `supabase/migrations/0001_init.sql`
