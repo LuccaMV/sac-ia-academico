@@ -2,14 +2,17 @@
 
 import { useState, type FormEvent } from "react";
 import type { Salvar } from "@/components/dashboard/Dashboard";
-import { botaoPrincipal, botaoSecundario, Campo, campo, Painel } from "@/components/dashboard/ui";
+import { botaoPrincipal, botaoSecundario, Busca, Campo, campo, combina, Painel } from "@/components/dashboard/ui";
 import { StatusChip } from "@/components/StatusChip";
 import { CAMPUS_LABELS, CAMPUS_OPTIONS, COURSES_BY_CAMPUS, isCampus, type Campus } from "@/lib/academic-context";
 import { PERFIL_LABEL, PERFIS, type Perfil, type RespostaPainel, type UsuarioPainel } from "@/lib/painel-tipos";
 
 export function Usuarios({ dados, salvar }: { dados: RespostaPainel; salvar: Salvar }) {
+  const [busca, setBusca] = useState("");
   const [aberto, setAberto] = useState<string | null>(null);
   const editado = dados.usuarios.find((u) => u.id === aberto);
+  // Busca pelo nome, matrícula, perfil, curso e câmpus.
+  const lista = dados.usuarios.filter((u) => combina(busca, [u.nome, u.matricula, PERFIL_LABEL[u.perfil], u.curso, u.campus]));
 
   if (aberto) {
     return (
@@ -28,26 +31,35 @@ export function Usuarios({ dados, salvar }: { dados: RespostaPainel; salvar: Sal
         </button>
       }
     >
-      <ul className="divide-y divide-line">
-        {dados.usuarios.map((u) => (
-          <li key={u.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-            <div className="min-w-0">
-              <p className="break-words font-semibold text-ink">{u.nome}</p>
-              <p className="mt-0.5 text-sm text-muted">
-                {PERFIL_LABEL[u.perfil]}, {u.curso ? `${u.curso}, ` : ""}
-                {u.campus}. Documentos: {dados.documentos.filter((d) => d.donoId === u.id && d.publicado).length}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-semibold tabular-nums text-ink">{u.matricula ?? "Sem matrícula"}</span>
-              <StatusChip tone={u.ativo ? "source" : "neutral"} label={u.ativo ? "Com acesso" : "Sem acesso"} />
-              <button type="button" onClick={() => setAberto(u.id)} aria-label={`Editar ${u.nome}`} className={botaoSecundario}>
-                Editar
-              </button>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <Busca
+        rotulo="Buscar usuário"
+        valor={busca}
+        aoMudar={setBusca}
+        placeholder="Nome, matrícula, curso ou câmpus"
+        total={dados.usuarios.length}
+        achados={lista.length}
+      >
+        <ul className="mt-2 divide-y divide-line">
+          {lista.map((u) => (
+            <li key={u.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+              <div className="min-w-0">
+                <p className="break-words font-semibold text-ink">{u.nome}</p>
+                <p className="mt-0.5 text-sm text-muted">
+                  {PERFIL_LABEL[u.perfil]}, {u.curso ? `${u.curso}, ` : ""}
+                  {u.campus}. Documentos: {dados.documentos.filter((d) => d.donoId === u.id && d.publicado).length}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-sm font-semibold tabular-nums text-ink">{u.matricula ?? "Sem matrícula"}</span>
+                <StatusChip tone={u.ativo ? "source" : "neutral"} label={u.ativo ? "Com acesso" : "Sem acesso"} />
+                <button type="button" onClick={() => setAberto(u.id)} aria-label={`Editar ${u.nome}`} className={botaoSecundario}>
+                  Editar
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Busca>
     </Painel>
   );
 }

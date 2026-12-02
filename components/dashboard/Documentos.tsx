@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import type { Salvar } from "@/components/dashboard/Dashboard";
-import { botaoPrincipal, botaoSecundario, Campo, campo, dataBr, Painel } from "@/components/dashboard/ui";
+import { botaoPrincipal, botaoSecundario, Busca, Campo, campo, combina, dataBr, Painel } from "@/components/dashboard/ui";
 import { StatusChip } from "@/components/StatusChip";
 import type { DocumentoPainel, RespostaPainel } from "@/lib/painel-tipos";
 
@@ -12,10 +12,14 @@ function hoje(): string {
 }
 
 export function Documentos({ dados, salvar }: { dados: RespostaPainel; salvar: Salvar }) {
-  const [pessoa, setPessoa] = useState("");
+  const [busca, setBusca] = useState("");
   const [aberto, setAberto] = useState<"novo" | string | null>(null);
-  const nome = (id: string) => dados.usuarios.find((u) => u.id === id)?.nome ?? "Sem usuário";
-  const lista = dados.documentos.filter((d) => !pessoa || d.donoId === pessoa);
+  const dono = (id: string) => dados.usuarios.find((u) => u.id === id);
+  const nome = (id: string) => dono(id)?.nome ?? "Sem usuário";
+  // Busca pelo título, pelo nome ou pela matrícula do dono e pela situação.
+  const lista = dados.documentos.filter((d) =>
+    combina(busca, [d.titulo, nome(d.donoId), dono(d.donoId)?.matricula, d.publicado ? "publicado" : "rascunho"]),
+  );
   const editado = dados.documentos.find((d) => d.id === aberto);
 
   if (aberto) {
@@ -23,7 +27,7 @@ export function Documentos({ dados, salvar }: { dados: RespostaPainel; salvar: S
       <Painel titulo={editado ? "Editar documento" : "Novo documento"}>
         <Formulario
           documento={editado}
-          donoInicial={pessoa}
+          donoInicial=""
           dados={dados}
           salvar={salvar}
           fechar={() => setAberto(null)}
@@ -41,20 +45,15 @@ export function Documentos({ dados, salvar }: { dados: RespostaPainel; salvar: S
         </button>
       }
     >
-      <Campo rotulo="Usuário" className="max-w-xs">
-        <select value={pessoa} onChange={(event) => setPessoa(event.target.value)} className={campo}>
-          <option value="">Todos</option>
-          {dados.usuarios.map((u) => (
-            <option key={u.id} value={u.id}>
-              {u.nome}
-            </option>
-          ))}
-        </select>
-      </Campo>
-      {lista.length === 0 ? (
-        <p className="mt-4 text-sm text-muted">Nenhum documento para este usuário.</p>
-      ) : (
-        <ul className="mt-4 divide-y divide-line">
+      <Busca
+        rotulo="Buscar documento"
+        valor={busca}
+        aoMudar={setBusca}
+        placeholder="Título, nome ou matrícula"
+        total={dados.documentos.length}
+        achados={lista.length}
+      >
+        <ul className="mt-2 divide-y divide-line">
           {lista.map((d) => (
             <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <div className="min-w-0">
@@ -73,7 +72,7 @@ export function Documentos({ dados, salvar }: { dados: RespostaPainel; salvar: S
             </li>
           ))}
         </ul>
-      )}
+      </Busca>
     </Painel>
   );
 }

@@ -29,7 +29,67 @@ export function Painel({ titulo, acao, children }: { titulo: string; acao?: Reac
   );
 }
 
-export const dataBr = (iso: string) => iso.slice(0, 10).split("-").reverse().join("/");
+// Minúsculas e sem acento, para a busca achar "Fabio" ao digitar "fábio" e vice-versa.
+export const normalizar = (texto: string) =>
+  texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+// Todas as palavras digitadas precisam aparecer em algum dos textos do item.
+export function combina(busca: string, textos: (string | null | undefined)[]): boolean {
+  const alvo = normalizar(textos.filter(Boolean).join(" "));
+  return normalizar(busca)
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((palavra) => alvo.includes(palavra));
+}
+
+// Campo de busca: a lista só aparece depois que algo é digitado.
+export function Busca({
+  rotulo,
+  valor,
+  aoMudar,
+  placeholder,
+  total,
+  achados,
+  children,
+}: {
+  rotulo: string;
+  valor: string;
+  aoMudar: (valor: string) => void;
+  placeholder: string;
+  total: number;
+  achados: number;
+  children: ReactNode;
+}) {
+  const buscando = valor.trim() !== "";
+  return (
+    <div>
+      <Campo rotulo={rotulo} className="max-w-md">
+        <input
+          type="search"
+          autoComplete="off"
+          spellCheck={false}
+          value={valor}
+          onChange={(event) => aoMudar(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") aoMudar("");
+          }}
+          placeholder={placeholder}
+          className={campo}
+        />
+      </Campo>
+      <p aria-live="polite" className="mt-2 text-sm text-muted">
+        {!buscando
+          ? `Digite para ver a lista. ${total} cadastrados.`
+          : achados === 0
+            ? "Nada encontrado."
+            : `${achados} de ${total} encontrados.`}
+      </p>
+      {buscando && achados > 0 && children}
+    </div>
+  );
+}
+
+export const dataBr =(iso: string) => iso.slice(0, 10).split("-").reverse().join("/");
 
 export const dataHora = (iso: string) =>
   new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
