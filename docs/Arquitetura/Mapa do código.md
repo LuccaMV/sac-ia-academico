@@ -13,6 +13,7 @@ Voltar ao [[00 Índice]]. Como as peças se ligam: [[Fluxo do chat]].
 |---|---|
 | `app/page.tsx` | Página do projeto: motivação, problema, argumentação, objetivos, funcionamento, metodologia, LGPD, escopo, equipe e referências ([[DEC-014 Página do projeto na raiz e chat em barra chat]]) |
 | `lib/project-content.ts` | Textos da página do projeto, tirados do relatório de IC e do README, com a origem comentada |
+| `lib/preparation.ts` | Seção "Como a IA foi preparada" da página inicial: etapas, motivos para não treinar, versões do prompt e números lidos dos `resumo.json` das baterias ([[2026-12-02]]) |
 | `app/chat/page.tsx` | Página do chat: cabeçalho comum e chip de base em conferência |
 | `components/SiteHeader.tsx` | Cabeçalho comum com assinatura, abas "Projeto" e "Chat" e botão de tema |
 | `components/StatusChip.tsx` | Chips de estado (fonte, proteção, atenção, erro, neutro) e aviso de base em conferência |

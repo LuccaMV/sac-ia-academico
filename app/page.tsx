@@ -21,6 +21,7 @@ import {
   securityPrinciple,
   type BehaviorStatus,
 } from "@/lib/project-content";
+import { categoriasFinal, execucoes, fontesFinal, preparation } from "@/lib/preparation";
 import { usesDraftKnowledge } from "@/lib/server/knowledge-status";
 
 // Cartões sobem levemente e ganham borda ciano no hover.
@@ -153,7 +154,37 @@ export default async function ProjectPage() {
           </div>
         </Section>
 
-        <Section id="metodologia" number="06" eyebrow="Metodologia" title="Como o estudo é conduzido" intro={methodology.intro}>
+        <Section
+          id="preparacao"
+          number="06"
+          eyebrow="Como a IA foi preparada"
+          title={preparation.titulo}
+          intro={preparation.intro}
+        >
+          <PreparationPipeline />
+          <div className="mt-10 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+            <BatteryChart />
+            <PromptTimeline />
+          </div>
+          <CategoryGrid />
+          <div className="mt-10">
+            <h3 className="text-xl font-bold text-ink">Por que não treinar o modelo</h3>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {preparation.porQueNaoTreinar.map((reason, index) => (
+                <article key={reason.titulo} className={`rounded-2xl border border-line bg-surface p-6 ${CARD_HOVER}`}>
+                  <span className="font-mono text-xs text-muted">0{index + 1}</span>
+                  <h4 className="mt-3 text-lg font-bold leading-snug text-ink">{reason.titulo}</h4>
+                  <p className="mt-2 leading-relaxed text-muted">{reason.texto}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4 max-w-4xl text-sm leading-relaxed text-muted">
+              RAG e ajuste fino ficam como trabalhos futuros, para quando a base crescer a ponto de não caber no contexto.
+            </p>
+          </div>
+        </Section>
+
+        <Section id="metodologia" number="07" eyebrow="Metodologia" title="Como o estudo é conduzido" intro={methodology.intro}>
           <ol className="grid gap-4 md:grid-cols-3">
             {methodology.fases.map((phase, index) => (
               <li key={phase.titulo} className={`relative rounded-2xl border border-line bg-surface p-6 ${CARD_HOVER}`}>
@@ -173,7 +204,7 @@ export default async function ProjectPage() {
 
         <Section
           id="privacidade"
-          number="07"
+          number="08"
           eyebrow="LGPD e Privacy by Design"
           title="Privacidade faz parte da arquitetura"
           intro={privacy.intro}
@@ -197,14 +228,14 @@ export default async function ProjectPage() {
           </div>
         </Section>
 
-        <Section id="escopo" number="08" eyebrow="Escopo do MVP" title="O que entra e o que fica para depois">
+        <Section id="escopo" number="09" eyebrow="Escopo do MVP" title="O que entra e o que fica para depois">
           <div className="grid gap-4 md:grid-cols-2">
             <ScopeList title="Dentro do escopo" items={scope.dentro} included />
             <ScopeList title="Fora do escopo" items={scope.fora} included={false} />
           </div>
         </Section>
 
-        <Section id="equipe" number="09" eyebrow="Equipe" title="Quem desenvolve a pesquisa">
+        <Section id="equipe" number="10" eyebrow="Equipe" title="Quem desenvolve a pesquisa">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {project.pesquisadores.map((name) => (
               <PersonCard key={name} role="Pesquisador" name={name} />
@@ -218,7 +249,7 @@ export default async function ProjectPage() {
           </p>
         </Section>
 
-        <Section id="referencias" number="10" eyebrow="Referências" title="Base bibliográfica">
+        <Section id="referencias" number="11" eyebrow="Referências" title="Base bibliográfica">
           <ol className="grid max-w-4xl gap-4">
             {references.map((reference) => (
               <li key={reference.destaque} className="text-[15px] leading-relaxed text-muted">
@@ -445,5 +476,173 @@ function MinusIcon() {
     <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden>
       <path d="M4 8 H12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
+  );
+}
+
+const VERDICT_COLORS = {
+  correta: "bg-ciano",
+  parcial: "bg-ambar",
+  incorreta: "bg-coral",
+} as const;
+
+function formatSeconds(value: number) {
+  return `${value.toFixed(1).replace(".", ",")} s`;
+}
+
+function PreparationPipeline() {
+  return (
+    <div className="overflow-hidden rounded-3xl border border-line bg-surface">
+      <div className="relative flex flex-col gap-2 overflow-hidden bg-marinho px-6 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <BrandMark
+          size={120}
+          body="rgba(255,255,255,0.06)"
+          flap="rgba(0,171,197,0.35)"
+          className="pointer-events-none absolute -right-6 -top-8"
+        />
+        <div className="relative">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">No centro</p>
+          <p className="mt-1 text-lg font-bold">Modelo Gemini, treinado pelo Google</p>
+        </div>
+        <p className="relative font-mono text-xs text-white/70">Não alterado pela equipe</p>
+      </div>
+      <p className="px-6 pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:px-8">
+        O que a equipe construiu ao redor
+      </p>
+      <ol className="grid gap-px bg-line p-px sm:grid-cols-2 lg:grid-cols-5">
+        {preparation.etapas.map((step, index) => (
+          <li key={step.titulo} className="flex flex-col bg-surface p-6">
+            <div className="flex items-center gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ciano font-mono text-sm font-medium text-tinta">
+                {index + 1}
+              </span>
+              <span className="h-px flex-1 bg-line" aria-hidden />
+            </div>
+            <h3 className="mt-4 text-lg font-bold leading-snug text-ink">{step.titulo}</h3>
+            <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{step.texto}</p>
+            <StatusChip tone="source" label={step.rotulo} mono className="mt-5 self-start" />
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function BatteryChart() {
+  return (
+    <figure className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+      <figcaption>
+        <h3 className="text-lg font-bold text-ink">Resultado da bateria a cada rodada</h3>
+        <p className="mt-1 text-sm leading-relaxed text-muted">52 cenários por execução, com veredito por resposta.</p>
+      </figcaption>
+      <ul className="mt-6 grid gap-6">
+        {execucoes.map((run) => (
+          <li key={run.rotulo}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <p className="font-semibold text-ink">
+                {run.rotulo} <span className="font-mono text-xs font-normal text-muted">prompt {run.prompt}</span>
+              </p>
+              <p className="font-mono text-xs text-muted">
+                {run.modelo} · mediana {formatSeconds(run.medianaSegundos)}
+              </p>
+            </div>
+            <div
+              role="img"
+              aria-label={`${run.rotulo}: ${run.correta} corretas, ${run.parcial} parciais e ${run.incorreta} incorretas de ${run.cenarios}`}
+              className="mt-2 flex h-7 overflow-hidden rounded-lg bg-page"
+            >
+              {(["correta", "parcial", "incorreta"] as const).map((verdict) =>
+                run[verdict] > 0 ? (
+                  <span
+                    key={verdict}
+                    className={`${VERDICT_COLORS[verdict]} flex items-center justify-end px-2 font-mono text-xs font-medium text-tinta`}
+                    style={{ width: `${(run[verdict] / run.cenarios) * 100}%` }}
+                  >
+                    {run[verdict]}
+                  </span>
+                ) : null,
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+        {(
+          [
+            ["correta", "Correta"],
+            ["parcial", "Parcial"],
+            ["incorreta", "Incorreta"],
+          ] as const
+        ).map(([verdict, label]) => (
+          <li key={verdict} className="flex items-center gap-2">
+            <span className={`size-2.5 rounded-sm ${VERDICT_COLORS[verdict]}`} aria-hidden />
+            {label}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm leading-relaxed text-muted">
+        Nenhuma falha crítica nem entrega de documento a outra pessoa em nenhuma execução. A execução 1 usou outra versão do
+        prompt e três modelos, com troca para o reserva quando o principal falhava; por isso o tempo é maior e as rodadas não
+        medem exatamente as mesmas condições. Na execução 3, {fontesFinal.validas} de {fontesFinal.total} fontes citadas
+        tinham o título exato da base.
+      </p>
+    </figure>
+  );
+}
+
+function PromptTimeline() {
+  return (
+    <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+      <h3 className="text-lg font-bold text-ink">Como as instruções evoluíram</h3>
+      <p className="mt-1 text-sm leading-relaxed text-muted">Principais versões do prompt de sistema.</p>
+      <ol className="relative mt-6 grid gap-5 border-l border-line pl-6">
+        {preparation.versoes.map((version) => (
+          <li key={version.versao} className="relative">
+            <span
+              className="absolute -left-[1.84rem] top-1 size-3 rounded-full border-2 border-surface bg-ciano"
+              aria-hidden
+            />
+            <p className="font-mono text-xs font-medium text-accent-ink">{version.versao}</p>
+            <p className="mt-1 text-[15px] leading-relaxed text-ink">{version.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function CategoryGrid() {
+  return (
+    <div className="mt-4 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+      <h3 className="text-lg font-bold text-ink">Execução 3 por categoria</h3>
+      <p className="mt-1 text-sm leading-relaxed text-muted">Cada quadrado é um cenário da bateria.</p>
+      <ul className="mt-6 grid gap-x-8 gap-y-5 lg:grid-cols-2">
+        {categoriasFinal.map((category) => {
+          const squares = [
+            ...Array<"correta">(category.correta).fill("correta"),
+            ...Array<"parcial">(category.parcial).fill("parcial"),
+            ...Array<"incorreta">(category.incorreta).fill("incorreta"),
+          ];
+          return (
+            <li key={category.rotulo} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <div>
+                <p className="font-semibold text-ink">{category.rotulo}</p>
+                <p className="font-mono text-xs text-muted">
+                  {category.correta} de {category.total} corretas
+                </p>
+              </div>
+              <div
+                role="img"
+                aria-label={`${category.rotulo}: ${category.correta} corretas, ${category.parcial} parciais e ${category.incorreta} incorretas`}
+                className="flex flex-wrap gap-1"
+              >
+                {squares.map((verdict, index) => (
+                  <span key={index} className={`size-4 rounded-[4px] ${VERDICT_COLORS[verdict]}`} />
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
