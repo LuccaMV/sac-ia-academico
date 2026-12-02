@@ -42,7 +42,7 @@ export function combina(busca: string, textos: (string | null | undefined)[]): b
     .every((palavra) => alvo.includes(palavra));
 }
 
-// Campo de busca: a lista só aparece depois que algo é digitado.
+// Campo de busca: a lista começa completa e vai diminuindo conforme o texto digitado.
 export function Busca({
   rotulo,
   valor,
@@ -79,12 +79,12 @@ export function Busca({
       </Campo>
       <p aria-live="polite" className="mt-2 text-sm text-muted">
         {!buscando
-          ? `Digite para ver a lista. ${total} cadastrados.`
+          ? `${total} cadastrados.`
           : achados === 0
             ? "Nada encontrado."
             : `${achados} de ${total} encontrados.`}
       </p>
-      {buscando && achados > 0 && children}
+      {achados > 0 && children}
     </div>
   );
 }
