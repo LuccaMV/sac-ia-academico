@@ -42,6 +42,9 @@ export function combina(busca: string, textos: (string | null | undefined)[]): b
     .every((palavra) => alvo.includes(palavra));
 }
 
+// "cadastrados" vira "cadastrado" quando a contagem é 1.
+const singular = (palavra: string, quantidade: number) => (quantidade === 1 ? palavra.replace(/s$/, "") : palavra);
+
 // Campo de busca: a lista começa completa e vai diminuindo conforme o texto digitado.
 export function Busca({
   rotulo,
@@ -50,6 +53,7 @@ export function Busca({
   placeholder,
   total,
   achados,
+  contagem = ["cadastrados", "encontrados"],
   children,
 }: {
   rotulo: string;
@@ -58,6 +62,8 @@ export function Busca({
   placeholder: string;
   total: number;
   achados: number;
+  // Palavras da contagem, para concordar com o que é listado (ex.: "registradas", "encontradas").
+  contagem?: [total: string, achados: string];
   children: ReactNode;
 }) {
   const buscando = valor.trim() !== "";
@@ -79,10 +85,10 @@ export function Busca({
       </Campo>
       <p aria-live="polite" className="mt-2 text-sm text-muted">
         {!buscando
-          ? `${total} cadastrados.`
+          ? `${total} ${singular(contagem[0], total)}.`
           : achados === 0
             ? "Nada encontrado."
-            : `${achados} de ${total} encontrados.`}
+            : `${achados} de ${total} ${singular(contagem[1], achados)}.`}
       </p>
       {achados > 0 && children}
     </div>

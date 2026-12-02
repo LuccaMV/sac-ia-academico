@@ -6,7 +6,7 @@ import { Documentos } from "@/components/dashboard/Documentos";
 import { GraficoBarras, GraficoTempos } from "@/components/dashboard/Graficos";
 import { Horarios } from "@/components/dashboard/Horarios";
 import { Usuarios } from "@/components/dashboard/Usuarios";
-import { botaoSecundario, dataHora, Painel } from "@/components/dashboard/ui";
+import { botaoSecundario, Busca, combina, dataHora, Painel } from "@/components/dashboard/ui";
 import { lerMetricasDoNavegador } from "@/lib/metricas-navegador";
 import { PERFIL_LABEL, PERFIS, type AcaoPainel, type RespostaPainel } from "@/lib/painel-tipos";
 
@@ -268,9 +268,33 @@ function VisaoGeral({ dados }: { dados: RespostaPainel }) {
 }
 
 function Historico({ dados }: { dados: RespostaPainel }) {
+  const [busca, setBusca] = useState("");
+  // Busca pelo que foi alterado, pelo resumo da alteração e pela data e hora mostradas.
+  const lista = dados.historico.filter((item) => combina(busca, [item.alvo, item.resumo, dataHora(item.em)]));
+
+  if (dados.historico.length === 0) {
+    return (
+      <Painel titulo="Histórico de alterações">
+        <ListaHistorico itens={[]} />
+      </Painel>
+    );
+  }
+
   return (
     <Painel titulo="Histórico de alterações">
-      <ListaHistorico itens={dados.historico} />
+      <Busca
+        rotulo="Buscar alteração"
+        valor={busca}
+        aoMudar={setBusca}
+        placeholder="Nome, documento, curso ou data"
+        total={dados.historico.length}
+        achados={lista.length}
+        contagem={["registradas", "encontradas"]}
+      >
+        <div className="mt-2">
+          <ListaHistorico itens={lista} />
+        </div>
+      </Busca>
     </Painel>
   );
 }
