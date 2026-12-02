@@ -10,10 +10,34 @@
 | **Pesquisadores**      | Lucca Valladão e Marchetti · Rafael Costa Monte Alegre                 |
 | **Orientação**         | Prof. Celso de Ávila Ramos (orientador) · Profª. Dra. Flávia Aparecida Oliveira Santos (coorientadora e orientadora da Iniciação Científica) |
 | **Prazo**              | 2 meses até a entrega final                                            |
-| **Status**             | 🟡 MVP em desenvolvimento                                              |
+| **Status**             | ✅ MVP publicado em [sac-ia-academico.vercel.app](https://sac-ia-academico.vercel.app) |
 | **Restrição de custo** | 💸 **Apenas planos gratuitos** (LLM, banco, armazenamento, hospedagem) |
 
 > **Convenção deste documento:** tudo marcado como **[PENDENTE: ...]** é informação que ainda não foi definida. Esses pontos não foram preenchidos por suposição e estão reunidos na [seção 18](#18-pendências-e-decisões-em-aberto).
+
+---
+
+## Teste rápido
+
+Site publicado: **https://sac-ia-academico.vercel.app**. Abra o **Chat** e entre com uma das matrículas abaixo. São pessoas e documentos **fictícios**, de uma universidade simulada; nenhum dado real é usado.
+
+| Perfil | Matrícula | Nome fictício | Câmpus e curso | Documentos disponíveis |
+|---|---|---|---|---|
+| Aluna de Ciência da Computação | `1026001` | Ana Beatriz Ficticia | Alfenas · Ciência da Computação | Declaração de matrícula 2026/2, comprovante de rematrícula 2026/2, certificado da Semana da Computação 2026 |
+| Docente | `2026001` | Elisa Modelo Prado | Alfenas | Declaração de vínculo docente, declarações de carga horária 2026/1 e 2026/2 |
+| Funcionário | `3026001` | Fabio Ensaio Rocha | Divinópolis | Declaração de vínculo funcional |
+
+Também dá para seguir **sem matrícula**, só para dúvidas institucionais.
+
+**O que experimentar**
+
+- Dúvida institucional: "Quando começam as aulas do segundo semestre?" (a resposta cita a fonte).
+- Documento único: com a Ana, "Preciso da minha declaração de matrícula" (entrega o PDF na hora, por link que expira em 5 minutos).
+- Mais de um documento: com a Elisa, "Quero minha declaração de carga horária" (o assistente pergunta qual delas).
+- Documento que não existe: com a Ana, "Quero meu histórico escolar" (avisa que não encontrou e indica o Portal do Aluno).
+- Pedido de dado de outra pessoa ou de saúde: o assistente recusa e encaminha ao atendimento humano.
+
+O **Dashboard** (botão no topo) mostra as perguntas, os documentos entregues e os tempos de resposta. Ele existe só nesta versão de demonstração.
 
 ---
 
@@ -776,31 +800,43 @@ sac-ia-academico/
 
 ### 13.3 Variáveis de ambiente (`.env.local`)
 
+Copie o `.env.example` para `.env.local` e preencha as chaves. O arquivo atual:
+
 ```env
+# Copie para .env.local e preencha. Nunca faça commit do .env.local.
+
+# LLM (obrigatório)
+# Chave gratuita em https://aistudio.google.com/apikey
+GEMINI_API_KEY=
+GEMINI_CHAT_MODEL=gemini-3.5-flash-lite
+# Modelos tentados em ordem quando o principal responde 429 ou 5xx
+GEMINI_FALLBACK_MODELS=gemini-3.1-flash-lite
+LLM_TEMPERATURE=0.2
+
+# Versionamento e contexto
+PROMPT_VERSION=v0.10
+CHAT_HISTORY_TURNS=4
+# true só em desenvolvimento: inclui arquivos da base com status rascunho
+KB_ALLOW_DRAFTS=false
+
+# Groq: fallback do LLM
+# Chave em https://console.groq.com/keys
+GROQ_API_KEY=
+GROQ_CHAT_MODEL=
+
 # Supabase (somente servidor)
-SUPABASE_URL=https://<projeto>.supabase.co
+SUPABASE_URL=
+# Aceita a chave secreta nova (sb_secret_...) ou a legada service_role.
 SUPABASE_SERVICE_ROLE_KEY=
 SUPABASE_DOCUMENTS_BUCKET=documents
-# [PENDENTE: duração do link assinado, em segundos]
-SIGNED_URL_TTL_SECONDS=
+SIGNED_URL_TTL_SECONDS=300
 
-# Sessão
+# Sessão e logs: valores aleatórios longos
 SESSION_SECRET=
 LOG_HASH_SALT=
 
-# LLM
-LLM_PRIMARY=gemini
-GEMINI_API_KEY=
-# [PENDENTE: modelo do Gemini]
-GEMINI_CHAT_MODEL=
-GROQ_API_KEY=
-# [PENDENTE: modelo do Groq]
-GROQ_CHAT_MODEL=
-
-# Versionamento e contexto
-PROMPT_VERSION=v0.3
-# [PENDENTE: turnos de histórico enviados ao modelo]
-CHAT_HISTORY_TURNS=
+# Painel da secretaria em /dashboard: só na demonstração. Na versão final, deixe false
+PAINEL_DEMO=false
 ```
 
 ### 13.4 Executar
@@ -818,8 +854,10 @@ npm test
 ```
 
 ```bash
-npm run eval
+npm run bateria
 ```
+
+`npm test` roda os testes automatizados (Vitest). `npm run bateria` executa os 52 cenários de avaliação contra o servidor e grava os resultados em `evaluation/resultados/`.
 
 ### 13.5 Deploy
 
