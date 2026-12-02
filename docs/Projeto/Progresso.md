@@ -47,7 +47,7 @@ Legenda: ✅ feito · 🟡 parcial · ⬜ não iniciado
 | Streaming da resposta (P2) | ✅ | NDJSON, com troca de modelo até o primeiro trecho ([[DEC-016 Streaming, feedback por resposta e contexto de câmpus e curso]]) |
 | Seletor de câmpus e curso | ✅ | Prompt v0.3 usa o contexto sem perguntar de novo ([[DEC-016 Streaming, feedback por resposta e contexto de câmpus e curso]]) |
 | Feedback "Essa resposta ajudou?" | ✅ | Console hoje; tabela `interaction_feedback` quando o Supabase existir |
-| Seção "Como a IA foi preparada" | ✅ | Página inicial, seção 06: explica que o modelo não foi retreinado, com etapas, gráfico das 3 baterias, resultado por categoria e versões do prompt ([[2026-12-02]]) |
+| Seção "Como a IA foi preparada" | ✅ | Página inicial, seção 06: camadas preparadas ao redor do Gemini, gráfico das 3 baterias, resultado por categoria e versões do prompt ([[2026-12-02]]) |
 | Animações e transições | ✅ | Botões, chat, página do projeto e troca de tema em círculo; respeitam "reduzir movimento" ([[2026-09-14]]) |
 
 ## Frente de conteúdo

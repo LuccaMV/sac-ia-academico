@@ -167,21 +167,6 @@ export default async function ProjectPage() {
             <PromptTimeline />
           </div>
           <CategoryGrid />
-          <div className="mt-10">
-            <h3 className="text-xl font-bold text-ink">Por que não treinar o modelo</h3>
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
-              {preparation.porQueNaoTreinar.map((reason, index) => (
-                <article key={reason.titulo} className={`rounded-2xl border border-line bg-surface p-6 ${CARD_HOVER}`}>
-                  <span className="font-mono text-xs text-muted">0{index + 1}</span>
-                  <h4 className="mt-3 text-lg font-bold leading-snug text-ink">{reason.titulo}</h4>
-                  <p className="mt-2 leading-relaxed text-muted">{reason.texto}</p>
-                </article>
-              ))}
-            </div>
-            <p className="mt-4 max-w-4xl text-sm leading-relaxed text-muted">
-              RAG e ajuste fino ficam como trabalhos futuros, para quando a base crescer a ponto de não caber no contexto.
-            </p>
-          </div>
         </Section>
 
         <Section id="metodologia" number="07" eyebrow="Metodologia" title="Como o estudo é conduzido" intro={methodology.intro}>
@@ -503,10 +488,10 @@ function PreparationPipeline() {
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">No centro</p>
           <p className="mt-1 text-lg font-bold">Modelo Gemini, treinado pelo Google</p>
         </div>
-        <p className="relative font-mono text-xs text-white/70">Não alterado pela equipe</p>
+        <p className="relative font-mono text-xs text-white/70">Usado sem alterações</p>
       </div>
       <p className="px-6 pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:px-8">
-        O que a equipe construiu ao redor
+        O que foi construído ao redor
       </p>
       <ol className="grid gap-px bg-line p-px sm:grid-cols-2 lg:grid-cols-5">
         {preparation.etapas.map((step, index) => (

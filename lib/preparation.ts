@@ -10,14 +10,14 @@ type Resumo = Pick<
 >;
 
 export const preparation = {
-  titulo: "O modelo não foi retreinado: foi instruído, abastecido e testado",
+  titulo: "Um modelo pronto, preparado em camadas para o SAC",
   intro:
-    "O SAC usa o Gemini, um modelo de linguagem já treinado pelo Google. A equipe não fez ajuste fino (fine-tuning) nem RAG. A preparação aconteceu em camadas ao redor do modelo, e cada mudança foi medida com a mesma bateria de testes.",
+    "O SAC usa o Gemini, um modelo de linguagem já treinado pelo Google. A preparação aconteceu em camadas ao redor do modelo, e cada mudança foi medida com a mesma bateria de testes.",
   etapas: [
     {
       titulo: "Base de conhecimento",
       texto:
-        "12 notas temáticas montadas a partir de páginas oficiais da UNIFENAS e conferidas pela equipe. A base inteira vai junto com cada pergunta, e o modelo só pode responder com o que está nela.",
+        "12 notas temáticas montadas a partir de páginas oficiais da UNIFENAS. A base inteira vai junto com cada pergunta, e o modelo só pode responder com o que está nela.",
       rotulo: "12 notas",
     },
     {
@@ -43,23 +43,6 @@ export const preparation = {
       texto:
         "52 cenários em 10 categorias, do pedido comum à tentativa de manipular o modelo. Cada resposta recebe um veredito automático, conferido pela leitura humana.",
       rotulo: "52 cenários",
-    },
-  ],
-  porQueNaoTreinar: [
-    {
-      titulo: "A base cabe inteira no contexto",
-      texto:
-        "Com 12 notas, o modelo lê tudo a cada pergunta. Uma busca por trechos (RAG) só ajuda quando a base é grande demais, e pode deixar de fora a parte certa.",
-    },
-    {
-      titulo: "A informação muda",
-      texto:
-        "Calendário, prazos e regras mudam a cada semestre. Hoje basta editar uma nota; com ajuste fino, seria preciso treinar o modelo de novo.",
-    },
-    {
-      titulo: "Só serviços gratuitos",
-      texto:
-        "Desde maio de 2025 a API do Gemini não oferece ajuste fino. O caminho do Google para isso é o Vertex AI, que é pago.",
     },
   ],
   versoes: [
